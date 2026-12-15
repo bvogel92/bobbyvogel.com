@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prayers and Documents · Fr. Bobby Vogel</title>
+<meta name="description" content="Prayer cards, liturgical documents and books from Fr. Bobby Vogel.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=UnifrakturMaguntia&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FBF8F1}
+a{color:#A51C1C}a:hover{color:#7A1212}
+.doc{transition:border-color .15s, transform .15s}
+.doc:hover{border-color:#A51C1C;transform:translateY(-2px)}
+.pill{cursor:pointer;font-family:inherit}
+.search::placeholder{color:#5A5246}
+.search:focus{outline:2px solid #A51C1C;outline-offset:2px}
+</style>
+<style>
+.pill{font-family:inherit;font-size:17px;min-height:44px;padding:0 20px;border-radius:999px;display:inline-flex;align-items:center;gap:8px;border:1.5px solid #A51C1C;background:transparent;color:#A51C1C}
+.pill[aria-pressed="true"]{background:#A51C1C;color:#FFFFFF}
+.wrap{max-width:1200px;margin:0 auto;padding-left:32px;padding-right:32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.doc{display:flex;gap:16px;align-items:flex-start;padding:20px 22px;border:1px solid #D8CCB4;border-radius:6px;background:#FFFDF8;text-decoration:none;color:#111111}
+.doc svg{flex:none;margin-top:3px}
+.doc .t{font-size:21px;font-weight:600;line-height:1.25;display:block}
+.doc .n{font-size:16px;font-style:italic;display:block}
+.doc .s{font-size:14px;letter-spacing:.08em;color:#A51C1C;padding-top:2px;display:block}
+@media (max-width:600px){.wrap{padding-left:16px;padding-right:16px} h1{font-size:46px!important}}
+</style>
+</head>
+<body>
+<div style="min-height: 100vh; background: #FBF8F1; color: #111111; font-family: 'EB Garamond', Garamond, Georgia, serif; font-size: 19px; line-height: 1.5">
+<header class="wrap" style="padding-top: 28px; padding-bottom: 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="/" style="text-decoration: none; color: #111111; font-size: 20px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase">Fr. Bobby Vogel</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 28px; font-size: 16px; letter-spacing: 0.12em; text-transform: uppercase">
+<a href="/#sacraments" style="text-decoration: none; color: #111111">Sacraments</a>
+<a href="/#library" aria-current="page" style="text-decoration: none; color: #A51C1C; border-bottom: 1.5px solid #A51C1C">Library</a>
+<a href="/#art" style="text-decoration: none; color: #111111">Sacred Art</a>
+<a href="mailto:bvogel@stmaryrush.org" style="text-decoration: none; color: #A51C1C">Contact</a>
+</nav>
+</header>
+<div class="wrap"><div style="height: 2px; background: #A51C1C"></div><div style="height: 1px; background: #A51C1C; margin-top: 3px"></div></div>
+<main>
+<section class="wrap" style="padding-top: 56px; padding-bottom: 32px; display: flex; flex-direction: column; gap: 18px">
+<a href="/" style="font-size: 16px; text-decoration: none; letter-spacing: 0.06em">← Home</a>
+<p style="margin: 0; font-size: 16px; letter-spacing: 0.18em; text-transform: uppercase; color: #A51C1C">Library</p>
+<h1 style="margin: 0; font-size: 64px; line-height: 1.05; font-weight: 500">Prayers &amp; Documents</h1>
+<p style="margin: 6px 0 0; font-size: 21px; max-width: 680px"><span style="float: left; font-family: 'UnifrakturMaguntia', serif; font-size: 84px; line-height: 0.82; color: #A51C1C; padding: 6px 12px 0 0">P</span>rayer cards to print and hand out, liturgical texts arranged for readers and servers, and classic books for study. Everything opens as a file you can view, print or save.</p>
+</section>
+<section class="wrap" aria-label="Find a document" style="padding-top: 8px; padding-bottom: 8px; display: flex; flex-direction: column; gap: 18px; clear: both">
+<label style="display: flex; flex-direction: column; gap: 6px; max-width: 560px">
+<span style="font-size: 15px; letter-spacing: 0.14em; text-transform: uppercase">Search</span>
+<input id="q" class="search" type="search" placeholder="Memorare, Palm Sunday, funeral…" style="font-family: inherit; font-size: 19px; color: #111111; background: #FFFDF8; border: 1px solid #B9AD95; border-radius: 999px; padding: 12px 22px; min-height: 48px; box-sizing: border-box">
+</label>
+<div id="pills" role="group" aria-label="Show" style="display: flex; flex-wrap: wrap; gap: 10px"></div>
+</section>
+<div id="list" aria-live="polite"></div>
+<section id="empty" class="wrap" hidden style="padding-top: 48px; padding-bottom: 48px; text-align: center">
+<p style="margin: 0; font-size: 22px; font-style: italic">Nothing matches that search.</p>
+<button id="clear" class="pill" type="button" style="margin-top: 16px">Show everything</button>
+</section>
+</main>
+<section class="wrap" style="padding-top: 56px; padding-bottom: 72px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
+<svg aria-hidden="true" width="220" height="18" viewBox="0 0 220 18" fill="none" stroke="#A51C1C" stroke-width="1.2"><path d="M0 9h88"/><path d="M132 9h88"/><path d="M110 1l8 8-8 8-8-8z"/><circle cx="94" cy="9" r="2"/><circle cx="126" cy="9" r="2"/></svg>
+<p style="margin: 0; font-size: 19px; max-width: 560px">Looking for something that isn't here? <a href="mailto:bvogel@stmaryrush.org">Write to me</a> and I'll add it.</p>
+</section>
+<footer style="background: #111111; color: #FBF8F1">
+<div class="wrap" style="padding-top: 40px; padding-bottom: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; font-size: 17px">
+<span style="letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600">Fr. Bobby Vogel</span>
+<div style="display: flex; flex-wrap: wrap; gap: 28px">
+<a href="mailto:bvogel@stmaryrush.org" style="color: #FBF8F1; text-decoration: none">bvogel@stmaryrush.org</a>
+<a href="https://recipes.bobbyvogel.com" style="color: #FBF8F1; text-decoration: none">From the rectory kitchen: Recipes ↗</a>
+</div>
+</div>
+</footer>
+</div>
+<script>
+(function(){
+var D='https://drive.google.com/';
+var docs=[
+{ t: 'Surrender Novena', k: 'cards', note: 'Novena prayer card', url: D + 'open?id=1n8bSzVp6IJRuUubCA4HAliuF-gEG0P1Y' },
+{ t: 'Our Lady, Undoer of Knots', k: 'cards', note: 'Marian prayer card', url: D + 'open?id=1Ia2JvtS_ne727Qk62phbu-lpPyK6WOog' },
+{ t: 'Memorare', k: 'cards', note: 'Marian prayer card', url: D + 'open?id=131pAeeJ9UcgYibeauEEyokfcND5pg8xJ' },
+{ t: 'Litany of Trust', k: 'cards', note: 'Litany', url: D + 'open?id=1KKJGjGJtun4fZFBwTfc3djOq3fAePyFo' },
+{ t: 'Litany of Humility', k: 'cards', note: 'Litany', url: D + 'open?id=1_wDovpjVkNmHCgiCUudlK1wYlc7cccE3' },
+{ t: 'Anima Christi', k: 'cards', note: 'Prayer card', url: D + 'open?id=1fMfDRVj_z4qtoLbvhW789uE7Mv41w6_Y' },
+{ t: 'Psalm 51', k: 'cards', note: 'Psalm card', url: D + 'file/d/14rq6rpWv22UT3DGHjI9UpBgz2ypuOvKS/view' },
+{ t: 'Psalm 23', k: 'cards', note: 'Psalm card', url: D + 'open?id=1G7lv_Cn_l8UZKvvj9vYqOcJFptd6GaZR' },
+{ t: 'Lectio Divina', k: 'cards', note: 'The steps, on one card', url: D + 'open?id=12bZNO9wIdc69i756kMu4Dg-VavMNlfaU' },
+{ t: 'Daily Examen', k: 'cards', note: 'Examination of conscience', url: D + 'open?id=1WGByXXDQhZLj-IUXLpNtbbyo0uiomUOw' },
+{ t: 'Good Friday', k: 'lit', s: 'Holy Week', note: 'Passion narrative in parts', url: D + 'file/d/1B7BDoYEs8b29tayBhlux9YWRb1Db5fag/view' },
+{ t: 'Palm Sunday, Year A', k: 'lit', s: 'Holy Week', note: 'Passion narrative in parts', url: D + 'file/d/1vYdkpGpqMZISjD90nRyOX6L1R3U0UMrS/view' },
+{ t: 'Palm Sunday, Year B', k: 'lit', s: 'Holy Week', note: 'Passion narrative in parts', url: D + 'file/d/1fNVMLLkLIA0XzWWVr3Hio5R6r9_wedIC/view' },
+{ t: 'Palm Sunday, Year C', k: 'lit', s: 'Holy Week', note: 'Passion narrative in parts', url: D + 'file/d/1IOzPPAveh86sfeOUMdI4Tx03e-RwBwHa/view' },
+{ t: 'Easter Sunday', k: 'lit', s: 'Holy Week', note: 'Sprinkling, renewal of baptismal promises and solemn blessing', url: D + 'file/d/14aYXTxrOMVEPEcOsUv4v7xnbvmfdhEEJ/view' },
+{ t: 'Order of Mass', k: 'lit', s: 'Mass & Devotion', note: 'Ordinary Form, Latin and English', url: D + 'file/d/14VXt8jTO53blYpn3NlWwbFQ6BGbJAu5t/view' },
+{ t: 'Roman Missal', k: 'lit', s: 'Mass & Devotion', note: 'Third edition (2011)', url: D + 'file/d/14UhXF_Ym_6qUpKIlGrNcjATq0lCX8SM5/view' },
+{ t: 'Adoration Booklet', k: 'lit', s: 'Mass & Devotion', note: 'English and Spanish', url: D + 'open?id=1ltGu9P0FgRW85H8yU2qsFcm7hzhGhI3G' },
+{ t: 'Meet with Rev. Bobby Vogel', k: 'lit', s: 'Mass & Devotion', note: 'Book a time to meet', url: 'https://meetwith.bobbyvogel.com', src: 'meetwith.bobbyvogel.com' },
+{ t: 'Rite of Committal', k: 'lit', s: 'Funerals', note: 'At the graveside', url: D + 'file/d/14XqC2e7pGIFQb91tFNOqjiHdBU9Bu7IA/view' },
+{ t: 'Funeral Liturgy without Mass', k: 'lit', s: 'Funerals', note: 'With cremated remains', url: D + 'file/d/15bMFJF3KamV3I7j1hH6QKkBt2ULsJLuC/view' },
+{ t: 'Funeral Liturgy without Mass', k: 'lit', s: 'Funerals', note: 'Without burial', url: D + 'file/d/15HeGAAVNCWkn4pw3GA51uI4p0R9om8Fv/view' },
+{ t: 'Pet Funeral', k: 'lit', s: 'Funerals', note: 'Prayers at the burial of a pet', url: D + 'file/d/15bdj2kykSSjj2qzAb3uWPTC7W6EYuFVT/view' },
+{ t: 'Indulgentiarum Doctrina', k: 'books', note: 'Paul VI, on indulgences', url: D + 'file/d/152WQXRzS7vOpbyo7LmYxBXe1raGR0C2_/view' },
+{ t: 'Ad Catholici Sacerdotii', k: 'books', note: 'Pius XI, on the priesthood', url: D + 'open?id=1Xso9W_e2Tw8xilPOh5xV58R7kwJWNyON' },
+{ t: 'Butler’s Lives of the Saints', k: 'books', note: 'Four volumes', url: D + 'open?id=17dsCa4qk7a_agHfuEAa7xZX1qnyjHzbw' },
+{ t: 'Butler’s Little Pictorial Lives of the Saints', k: 'books', note: 'Illustrated', url: D + 'open?id=1AUUorXog_5Vp_1Pw1O9PJ43I7r29vtXo' },
+{ t: 'Undine', k: 'books', note: 'Friedrich de la Motte Fouqué', url: D + 'open?id=1bTd5y3F2_Y1O1xC4fG-wR24tQE_5iQWV' }
+];
+var G=[{k:'cards',title:'Prayer Cards',sub:'To print, keep, or hand out in confession',pill:'Prayer Cards'},{k:'lit',title:'Liturgical Documents',sub:'Helpful liturgical documents and prayers',pill:'Liturgical'},{k:'books',title:'Books',sub:'Church documents and classic reading',pill:'Books'}];
+var ICON={cards:'<rect x="6" y="3" width="12" height="18" rx="1.5"/><path d="M12 7v6M9.5 9.5h5"/>',books:'<path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v16H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M4 20.5A1.5 1.5 0 0 0 5.5 22H20"/>',lit:'<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/>'};
+var cat='all',q=document.getElementById('q'),list=document.getElementById('list'),pills=document.getElementById('pills'),empty=document.getElementById('empty');
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function render(){
+  var v=q.value.trim().toLowerCase();
+  var hits=docs.filter(function(d){return !v||(d.t+' '+d.note+' '+(d.s||'')).toLowerCase().indexOf(v)>=0;});
+  pills.innerHTML=[{k:'all',pill:'All'}].concat(G).map(function(o){var n=hits.filter(function(d){return o.k==='all'||d.k===o.k;}).length;return '<button class="pill" type="button" data-k="'+o.k+'" aria-pressed="'+(cat===o.k)+'">'+o.pill+'<span>'+n+'</span></button>';}).join('');
+  var html='',shown=0;
+  G.forEach(function(g){
+    if(cat!=='all'&&cat!==g.k)return;
+    var items=hits.filter(function(d){return d.k===g.k;});if(!items.length)return;shown+=items.length;
+    var names=[];items.forEach(function(d){var n=d.s||'';if(names.indexOf(n)<0)names.push(n);});
+    html+='<section class="wrap" style="padding-top:36px;padding-bottom:8px;display:flex;flex-direction:column;gap:20px"><div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px"><h2 style="margin:0;font-size:32px;font-weight:600;color:#A51C1C">'+g.title+'</h2><p style="margin:0;font-size:18px;font-style:italic">'+g.sub+'</p></div>';
+    names.forEach(function(n){
+      html+='<div style="display:flex;flex-direction:column;gap:12px">'+(n?'<h3 style="margin:4px 0 0;font-size:15px;font-weight:600;letter-spacing:.16em;text-transform:uppercase">'+esc(n)+'</h3>':'')+'<div class="grid">';
+      items.filter(function(d){return (d.s||'')===n;}).forEach(function(d){
+        html+='<a class="doc" href="'+esc(d.url)+'" target="_blank" rel="noopener"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#A51C1C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'+ICON[d.k]+'</svg><span style="min-width:0"><span class="t">'+esc(d.t)+'</span><span class="n">'+esc(d.note)+'</span><span class="s">'+esc(d.src||'Google Drive')+' ↗</span></span></a>';
+      });
+      html+='</div></div>';
+    });
+    html+='</section>';
+  });
+  list.innerHTML=html;empty.hidden=shown>0;
+}
+pills.addEventListener('click',function(e){var b=e.target.closest('button[data-k]');if(!b)return;cat=b.getAttribute('data-k');render();});
+q.addEventListener('input',render);
+document.getElementById('clear').addEventListener('click',function(){q.value='';cat='all';render();});
+render();
+})();
+</script>
+</body>
+</html>
