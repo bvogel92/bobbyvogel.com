@@ -36,7 +36,8 @@ a{color:#A51C1C}a:hover{color:#7A1212}
 /* II. Books: the shelf */
 .shelf-row{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-end;margin-top:32px}
 .shelf-box{flex:999 1 540px;min-width:0;overflow-x:auto;padding-top:26px}
-.shelf{display:flex;align-items:flex-end;gap:5px;padding:0 24px;width:max-content;min-width:100%;box-sizing:border-box}
+.shelf-in{width:max-content;min-width:100%}
+.shelf{display:flex;align-items:flex-end;gap:5px;padding:0 24px;box-sizing:border-box}
 .board{height:18px;background:#6B4A2B;box-shadow:0 10px 18px -8px rgba(40,25,5,.5)}
 .spine{font-family:inherit;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:14px 0;box-sizing:border-box;transition:transform .18s,box-shadow .18s}
 .spine:hover{transform:translateY(-8px)}
@@ -112,8 +113,10 @@ a{color:#A51C1C}a:hover{color:#7A1212}
 <p class="sec-s">From the rectory shelf. Choose a spine to see the book.</p>
 <div class="shelf-row">
 <div class="shelf-box">
+<div class="shelf-in">
 <div id="shelf" class="shelf" role="group" aria-label="Books on the shelf"></div>
 <div class="board" aria-hidden="true"></div>
+</div>
 </div>
 <aside id="book" class="book-card" aria-live="polite"></aside>
 </div>
