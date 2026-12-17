@@ -193,8 +193,6 @@ var docs=[
   spines: [['Butler · Vol. I',62,340],['Butler · Vol. II',62,340],['Butler · Vol. III',62,340],['Butler · Vol. IV',62,340]], bg: '#6E1A1A', fg: '#E2C77A', size: 18, caps: true },
 { t: 'Butler’s Little Pictorial Lives of the Saints', k: 'books', by: 'Illustrated · arranged by the Roman Calendar', note: 'Short lives of the saints with a picture and a reflection for each, now arranged day by day by the present Roman Calendar.', id: '1AUUorXog_5Vp_1Pw1O9PJ43I7r29vtXo', url: '/saints/', pdf: '/saints/downloads/Little-Pictorial-Lives-of-the-Saints.pdf',
   spines: [['Little Pictorial Lives',50,256]], bg: '#1F2E4A', fg: '#E2C77A', size: 15, caps: true },
-{ t: 'Christmas Carols', k: 'books', by: 'A singing booklet · 17 carols · 5.5 × 8.5', note: 'Seventeen carols, one to a page, in large type for singing in low light. Print the second file double-sided on letter paper, fold and staple for a saddle-stitched booklet.', id: '', url: '/documents/downloads/Christmas-Carols-Booklet.pdf', pdf: '/documents/downloads/Christmas-Carols-Booklet.pdf', alt: ['Print layout (fold &amp; staple)', '/documents/downloads/Christmas-Carols-Booklet-Print-Layout.pdf'],
-  spines: [['Christmas Carols',48,270]], bg: '#4A2A44', fg: '#E2C77A', bar: '#A51C1C', size: 16, caps: true },
 { t: 'Indulgentiarum Doctrina', k: 'books', by: 'Paul VI', note: 'The apostolic constitution on indulgences.', id: '152WQXRzS7vOpbyo7LmYxBXe1raGR0C2_',
   spines: [['Indulgentiarum Doctrina',44,284]], bg: '#E7DCC0', fg: '#111111', bar: '#A51C1C', size: 15, italic: true },
 { t: 'Ad Catholici Sacerdotii', k: 'books', by: 'Pius XI', note: 'The encyclical on the Catholic priesthood.', id: '1Xso9W_e2Tw8xilPOh5xV58R7kwJWNyON',
@@ -210,13 +208,14 @@ var docs=[
 { t: 'Order of Mass', k: 'lit', s: 'The Mass', full: 'Order of Mass', sub: 'Ordinary Form · Latin & English', note: 'Ordinary Form, Latin and English', id: '14VXt8jTO53blYpn3NlWwbFQ6BGbJAu5t' },
 { t: 'Roman Missal', k: 'lit', s: 'The Mass', full: 'The Roman Missal', sub: 'Third Edition · 2011', note: 'Third edition (2011)', id: '14UhXF_Ym_6qUpKIlGrNcjATq0lCX8SM5' },
 { t: 'Adoration Booklet', k: 'lit', s: 'The Mass', full: 'Eucharistic Adoration', sub: 'English & Spanish', note: 'English and Spanish', id: '1ltGu9P0FgRW85H8yU2qsFcm7hzhGhI3G' },
+{ t: 'Christmas Carols', k: 'lit', s: 'Christmas', full: 'Christmas Carols', sub: 'A singing booklet · 17 carols · 5.5 × 8.5', note: 'Seventeen carols, one to a page, in large type for singing in low light', url: '/documents/downloads/Christmas-Carols-Booklet.pdf', pdf: '/documents/downloads/Christmas-Carols-Booklet.pdf', thumbUrl: '/documents/downloads/Christmas-Carols-Cover.jpg', alt: ['Print layout (fold &amp; staple)', '/documents/downloads/Christmas-Carols-Booklet-Print-Layout.pdf'], id: '' },
 { t: 'Rite of Committal', k: 'lit', s: 'Funerals', full: 'Rite of Committal', sub: 'At the graveside', note: 'At the graveside', id: '14XqC2e7pGIFQb91tFNOqjiHdBU9Bu7IA' },
 { t: 'Funeral outside Mass · Cremation', k: 'lit', s: 'Funerals', full: 'Funeral Liturgy outside Mass', sub: 'With cremated remains', note: 'With cremated remains', id: '15bMFJF3KamV3I7j1hH6QKkBt2ULsJLuC' },
 { t: 'Funeral outside Mass · No burial', k: 'lit', s: 'Funerals', full: 'Funeral Liturgy outside Mass', sub: 'Without burial', note: 'Without burial', id: '15HeGAAVNCWkn4pw3GA51uI4p0R9om8Fv' },
 { t: 'Pet Funeral', k: 'lit', s: 'Funerals', full: 'Pet Funeral', sub: 'Prayers at the burial of a pet', note: 'Prayers at the burial of a pet', id: '15bdj2kykSSjj2qzAb3uWPTC7W6EYuFVT' }
 ];
 var G=[{k:'cards',pill:'Prayer Cards',sec:'cards'},{k:'books',pill:'Books',sec:'books'},{k:'lit',pill:'Liturgical',sec:'liturgy'}];
-var LIT_GROUPS=['Holy Week','Easter','The Mass','Funerals'];
+var LIT_GROUPS=['Christmas','Holy Week','Easter','The Mass','Funerals'];
 var CROSS='<svg aria-hidden="true" width="30" height="40" viewBox="0 0 30 40" fill="none" stroke="#A51C1C" stroke-width="1.4"><path d="M15 2v36M4 13h22"/><circle cx="15" cy="13" r="3.5"/><path d="M12 2h6M12 38h6M4 10v6M26 10v6"/></svg>';
 var ORN='<svg aria-hidden="true" width="120" height="14" viewBox="0 0 120 14" fill="none" stroke="#A51C1C" stroke-width="1.2" style="margin:20px 0"><path d="M0 7h48M72 7h48"/><path d="M60 1l6 6-6 6-6-6z"/></svg>';
 
@@ -226,7 +225,7 @@ var q=$('q');
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function view(d){return d.url||D+'file/d/'+d.id+'/view';}
 function dl(d){return d.pdf||D+'uc?export=download&id='+d.id;}
-function thumb(d){return D+'thumbnail?id='+d.id+'&sz=w1000';}
+function thumb(d){return d.thumbUrl||D+'thumbnail?id='+d.id+'&sz=w1000';}
 
 function render(){
   var v=q.value.trim().toLowerCase();
@@ -292,7 +291,7 @@ function render(){
     var img=$('paper').querySelector('img');
     img.onload=function(){ if(img.naturalWidth>40){img.style.opacity='1';} else {img.remove();} };
     img.onerror=function(){ img.remove(); var p=$('paper').querySelector('.paper-title p:last-child'); if(p) p.textContent='Open it in Google Drive to read or print.'; };
-    $('ltact').innerHTML='<a class="pill solid" href="'+esc(view(L))+'" target="_blank" rel="noopener">Google Drive ↗</a><a class="pill ghost" href="'+esc(dl(L))+'">Download PDF</a>';
+    $('ltact').innerHTML='<a class="pill solid" href="'+esc(view(L))+'"'+(L.url?'':' target="_blank" rel="noopener"')+'>'+(L.url?'Open the booklet':'Google Drive ↗')+'</a><a class="pill ghost" href="'+esc(dl(L))+'">Download PDF</a>'+(L.alt?'<a class="pill ghost" href="'+esc(L.alt[1])+'">'+L.alt[0]+'</a>':'');
   }
 }
 
