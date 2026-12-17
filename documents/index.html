@@ -193,6 +193,8 @@ var docs=[
   spines: [['Butler · Vol. I',62,340],['Butler · Vol. II',62,340],['Butler · Vol. III',62,340],['Butler · Vol. IV',62,340]], bg: '#6E1A1A', fg: '#E2C77A', size: 18, caps: true },
 { t: 'Butler’s Little Pictorial Lives of the Saints', k: 'books', by: 'Illustrated · arranged by the Roman Calendar', note: 'Short lives of the saints with a picture and a reflection for each, now arranged day by day by the present Roman Calendar.', id: '1AUUorXog_5Vp_1Pw1O9PJ43I7r29vtXo', url: '/saints/', pdf: '/saints/downloads/Little-Pictorial-Lives-of-the-Saints.pdf',
   spines: [['Little Pictorial Lives',50,256]], bg: '#1F2E4A', fg: '#E2C77A', size: 15, caps: true },
+{ t: 'Christmas Carols', k: 'books', by: 'A singing booklet · 17 carols · 5.5 × 8.5', note: 'Seventeen carols, one to a page, in large type for singing in low light. Print the second file double-sided on letter paper, fold and staple for a saddle-stitched booklet.', id: '', url: '/documents/downloads/Christmas-Carols-Booklet.pdf', pdf: '/documents/downloads/Christmas-Carols-Booklet.pdf', alt: ['Print layout (fold &amp; staple)', '/documents/downloads/Christmas-Carols-Booklet-Print-Layout.pdf'],
+  spines: [['Christmas Carols',48,270]], bg: '#4A2A44', fg: '#E2C77A', bar: '#A51C1C', size: 16, caps: true },
 { t: 'Indulgentiarum Doctrina', k: 'books', by: 'Paul VI', note: 'The apostolic constitution on indulgences.', id: '152WQXRzS7vOpbyo7LmYxBXe1raGR0C2_',
   spines: [['Indulgentiarum Doctrina',44,284]], bg: '#E7DCC0', fg: '#111111', bar: '#A51C1C', size: 15, italic: true },
 { t: 'Ad Catholici Sacerdotii', k: 'books', by: 'Pius XI', note: 'The encyclical on the Catholic priesthood.', id: '1Xso9W_e2Tw8xilPOh5xV58R7kwJWNyON',
@@ -268,7 +270,7 @@ function render(){
     '<h3 style="margin:6px 0 0;font-size:36px;font-weight:500;line-height:1.1">'+esc(b.t)+'</h3>'+
     '<p style="margin:6px 0 0;font-size:20px;font-style:italic">'+esc(b.by)+'</p>'+
     '<p style="margin:16px 0 0;font-size:19px">'+esc(b.note)+'</p>'+
-    '<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:22px"><a class="pill solid" href="'+esc(view(b))+'"'+(b.url?'':' target="_blank" rel="noopener"')+'>'+(b.url?'Read the flipbook':'Google Drive ↗')+'</a><a class="pill ghost" href="'+esc(dl(b))+'">Download PDF</a></div>'):'';
+    '<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:22px"><a class="pill solid" href="'+esc(view(b))+'"'+(b.url?'':' target="_blank" rel="noopener"')+'>'+(b.url?(b.url.slice(-1)==='/'?'Read the flipbook':'Open the booklet'):'Google Drive ↗')+'</a><a class="pill ghost" href="'+esc(dl(b))+'">Download PDF</a>'+(b.alt?'<a class="pill ghost" href="'+esc(b.alt[1])+'">'+b.alt[0]+'</a>':'')+'</div>'):'';
 
   /* III. Lectern */
   var lit=of('lit');
