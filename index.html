@@ -56,7 +56,7 @@ footer a.coffee:hover{background:#FBF8F1;color:#111111 !important}
 <span id="today-swatch" aria-hidden="true" style="width: 18px; height: 18px; border-radius: 50%; border: 1px solid #B9AD95"></span><span id="today-color"></span>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 16px; padding-top: 6px">
-<a id="today-readings" href="https://bible.usccb.org/daily-bible-reading" style="text-decoration: none">Readings: USCCB ↗</a>
+<a id="today-readings" href="https://www.vaticannews.va/en/word-of-the-day.html" style="text-decoration: none">Readings: Vatican News ↗</a>
 <a href="https://universalis.com/today.htm" style="text-decoration: none">Liturgy of the Hours: Universalis ↗</a>
 </div>
 </aside>
@@ -230,7 +230,7 @@ footer a.coffee:hover{background:#FBF8F1;color:#111111 !important}
   if(c){document.getElementById('today-color').textContent=c[0];document.getElementById('today-swatch').style.background=c[1];}
   else{document.getElementById('today-color-row').hidden=true;}
   var p=function(n){return String(n).padStart(2,'0')};
-  document.getElementById('today-readings').href='https://bible.usccb.org/bible/readings/'+p(t.getMonth()+1)+p(t.getDate())+String(y).slice(2)+'.cfm';
+  document.getElementById('today-readings').href='https://www.vaticannews.va/en/word-of-the-day/'+y+'/'+p(t.getMonth()+1)+'/'+p(t.getDate())+'.html';
 })();
 </script>
 </body>
