@@ -4,8 +4,6 @@ on:
   schedule:
     - cron: "15 6 * * *"   # about 1-2 AM in Indiana
   workflow_dispatch:
-  push:
-    branches: [claude/project-thread-7st4vf]   # TEMP: test run, removed before merge
 
 permissions:
   contents: write

@@ -21,7 +21,7 @@ footer a.coffee:hover{background:#FBF8F1;color:#111111 !important}
 .rd summary::-webkit-details-marker{display:none}
 .rd summary::before{content:"▸";color:#A51C1C;font-size:13px;transition:transform .15s;flex:none}
 .rd[open] summary::before{transform:rotate(90deg)}
-.rd summary b{font-weight:600}
+.rd summary b{font-weight:600;white-space:nowrap}
 .rd .rd-body{margin:8px 0 6px 18px;font-size:17px;line-height:1.45;max-height:420px;overflow:auto;padding-right:6px}
 .rd .rd-body p{margin:0 0 10px;white-space:pre-line}
 </style>
@@ -254,12 +254,12 @@ footer a.coffee:hover{background:#FBF8F1;color:#111111 !important}
     var d=all&&all[key];if(!d)return;
     var list=document.getElementById('rd-list'),items=[];
     function el(tag,txt){var e=document.createElement(tag);if(txt!=null)e.textContent=txt;return e;}
-    (d.readings||[]).forEach(function(b,i,a){items.push([a.length>1?(i?'Second Reading':'First Reading'):'Reading',b]);});
+    (d.readings||[]).forEach(function(b,i,a){items.push([i?'Second Reading':'First Reading',b]);});
     (d.gospel||[]).forEach(function(b){items.push(['Gospel',b]);});
     items.forEach(function(it){
       var b=it[1];if(!b.text||!b.text.length)return;
       var det=el('details');det.className='rd';
-      var sum=el('summary'),lab=el('b',it[0]),sp=el('span',[b.intro.replace(/^(A|The) reading from (the )?|^From the (holy )?Gospel (according to )?/i,'').replace(/^Book of (the Prophet )?/i,''),b.ref].filter(Boolean).join(' '));
+      var sum=el('summary'),lab=el('b',it[0]),sp=el('span',[b.intro.replace(/^(A|The) reading from (the )?|^From the (holy )?Gospel (according to )?/i,'').replace(/^(First |Second )?Book of (the Prophet )?/i,'$1').replace(/^(First |Second |Third )?Letter of (St\.|Saint) (Paul to the )?/i,'$1'),b.ref].filter(Boolean).join(' '));
       sum.append(lab,sp);det.append(sum);
       var body=el('div');body.className='rd-body';
       if(b.intro)body.append(Object.assign(el('p',b.intro+(b.ref?' '+b.ref:'')),{style:'font-style:italic'}));
