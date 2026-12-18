@@ -1,0 +1,34 @@
+name: Update daily readings
+
+on:
+  schedule:
+    - cron: "15 6 * * *"   # about 1-2 AM in Indiana
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-7st4vf]   # TEMP: test run, removed before merge
+
+permissions:
+  contents: write
+
+concurrency:
+  group: readings
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests beautifulsoup4
+      - run: python scripts/build_readings.py
+      - name: Commit if changed
+        run: |
+          git add data/readings.json
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update daily readings"
+          git push
