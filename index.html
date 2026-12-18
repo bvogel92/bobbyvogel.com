@@ -15,6 +15,14 @@ a{color:#A51C1C}a:hover{color:#7A1212}
 .card{transition:border-color .15s, transform .15s}
 .card:not(.soon):hover{border-color:#A51C1C;transform:translateY(-2px)}
 footer a.coffee:hover{background:#FBF8F1;color:#111111 !important}
+@media (max-width:600px){
+  header,section,footer>div,body>div>div[style*="max-width: 1200px"]{padding-left:20px!important;padding-right:20px!important}
+  .cards{gap:0!important;margin:0 -20px}
+  .cards .card{border-radius:0!important;border-left:0!important;border-right:0!important;padding:24px 20px!important}
+  .cards .card+.card{border-top:0!important}
+  .card:not(.soon):hover{transform:none}
+  .today{flex-basis:100%!important;margin:0 -20px;border-radius:0!important;border-left:0!important;border-right:0!important;padding:24px 20px!important}
+}
 </style>
 <style>.soon{opacity:.72}</style>
 </head>
@@ -46,7 +54,7 @@ footer a.coffee:hover{background:#FBF8F1;color:#111111 !important}
 </div>
 </div>
 
-<aside aria-label="Today" style="flex: 1 1 320px; min-width: 0; border: 1.5px solid #A51C1C; border-radius: 6px; background: #FFFDF8; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<aside class="today" aria-label="Today" style="flex: 1 1 320px; min-width: 0; border: 1.5px solid #A51C1C; border-radius: 6px; background: #FFFDF8; padding: 28px; display: flex; flex-direction: column; gap: 14px">
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
 <span style="font-size: 15px; letter-spacing: 0.18em; text-transform: uppercase; color: #A51C1C; font-weight: 600">Today</span>
 <span id="today-date" style="font-size: 16px"></span>
@@ -72,7 +80,7 @@ footer a.coffee:hover{background:#FBF8F1;color:#111111 !important}
 <h3 id="h-sac" style="margin: 0; font-size: 32px; font-weight: 600; color: #A51C1C">Sacraments &amp; Pastoral Care</h3>
 <p style="margin: 0; font-size: 18px; font-style: italic">For parishioners and families</p>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
+<div class="cards" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
 <a class="card" href="https://drive.google.com/file/d/18JPMcc0o8rVz21UP5uNmqjs8w07Kw08W/view" target="_blank" rel="noopener" style="display: flex; flex-direction: column; gap: 10px; padding: 26px; border: 1px solid #D8CCB4; border-radius: 6px; background: #FFFDF8; text-decoration: none; color: #111111">
 <svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#A51C1C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.5 4.5 6 7.8 6 11a6 6 0 0 1-12 0c0-3.2 2.5-6.5 6-11z"/><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5"/></svg>
 <span style="font-size: 24px; font-weight: 600; line-height: 1.2">Baptism</span>
@@ -105,7 +113,7 @@ footer a.coffee:hover{background:#FBF8F1;color:#111111 !important}
 <h3 id="h-tools" style="margin: 0; font-size: 32px; font-weight: 600; color: #A51C1C">Tools</h3>
 <p style="margin: 0; font-size: 18px; font-style: italic">Scheduling and lookups</p>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
+<div class="cards" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
 <a class="card" href="https://meetwith.bobbyvogel.com" style="display: flex; flex-direction: column; gap: 10px; padding: 26px; border: 1px solid #D8CCB4; border-radius: 6px; background: #FFFDF8; text-decoration: none; color: #111111">
 <svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#A51C1C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
 <span style="font-size: 24px; font-weight: 600; line-height: 1.2">Meet with me</span>
@@ -126,7 +134,7 @@ footer a.coffee:hover{background:#FBF8F1;color:#111111 !important}
 <h3 id="h-lib" style="margin: 0; font-size: 32px; font-weight: 600; color: #A51C1C">Library</h3>
 <p style="margin: 0; font-size: 18px; font-style: italic">Texts for study, prayer and the liturgy</p>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
+<div class="cards" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
 <a class="card" href="https://catechism.bobbyvogel.com" style="display: flex; flex-direction: column; gap: 10px; padding: 26px; border: 1px solid #D8CCB4; border-radius: 6px; background: #FFFDF8; text-decoration: none; color: #111111">
 <svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#A51C1C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v16H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M4 20.5A1.5 1.5 0 0 0 5.5 22H20M12 7v7M9.5 9.5h5"/></svg>
 <span style="font-size: 24px; font-weight: 600; line-height: 1.2">Catechism</span>
@@ -177,7 +185,7 @@ footer a.coffee:hover{background:#FBF8F1;color:#111111 !important}
 <h3 id="h-art" style="margin: 0; font-size: 32px; font-weight: 600; color: #A51C1C">Sacred Art</h3>
 <p style="margin: 0; font-size: 18px; font-style: italic">Images for bulletins, cards and print</p>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px">
+<div class="cards" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px">
 <a class="card" href="https://angelico.bobbyvogel.com" style="display: flex; flex-direction: column; gap: 10px; padding: 26px; border: 1px solid #D8CCB4; border-radius: 6px; background: #FFFDF8; text-decoration: none; color: #111111">
 <svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#A51C1C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V10a7 7 0 0 1 14 0v11z"/><circle cx="12" cy="10" r="2.5"/><path d="M8 21v-4a4 4 0 0 1 8 0v4"/></svg>
 <span style="font-size: 24px; font-weight: 600; line-height: 1.2">Angelico Archive</span>
