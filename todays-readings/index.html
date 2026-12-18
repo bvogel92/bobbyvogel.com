@@ -76,7 +76,7 @@ footer a.coffee:hover{background:#FBF8F1;color:#111111 !important}
   fetch('/data/readings.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():{}}).then(function(all){
     var d=all[day];body.textContent='';
     var keys=Object.keys(all).sort(),i=keys.indexOf(day);
-    function nav(id,k,lab){if(!k)return;var a=document.getElementById(id);a.href='/readings/'+(k===today?'':'?date='+k);a.textContent=lab;a.hidden=false}
+    function nav(id,k,lab){if(!k)return;var a=document.getElementById(id);a.href='/todays-readings/'+(k===today?'':'?date='+k);a.textContent=lab;a.hidden=false}
     nav('prev',i>0?keys[i-1]:keys.filter(function(k){return k<day}).pop(),'← Previous day');
     nav('next',i>=0&&i<keys.length-1?keys[i+1]:keys.filter(function(k){return k>day})[0],'Next day →');
     var src='https://www.vaticannews.va/en/word-of-the-day/'+dd.getFullYear()+'/'+p(dd.getMonth()+1)+'/'+p(dd.getDate())+'.html';
