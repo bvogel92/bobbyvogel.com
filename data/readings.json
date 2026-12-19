@@ -1,31 +1,4 @@
 {
- "2026-12-17": {
-  "title": "Thursday of the Third Week of Advent",
-  "readings": [
-   {
-    "intro": "A reading from the Book of Genesis",
-    "ref": "49:2, 8-10",
-    "text": [
-     "Jacob called his sons and said to them:\n“Assemble and listen, sons of Jacob,\nlisten to Israel, your father.",
-     "“You, Judah, shall your brothers praise\n–your hand on the neck of your enemies;\nthe sons of your father shall bow down to you.\nJudah, like a lion’s whelp,\nyou have grown up on prey, my son.\nHe crouches like a lion recumbent,\nthe king of beasts–who would dare rouse him?\nThe scepter shall never depart from Judah,\nor the mace from between his legs,\nWhile tribute is brought to him,\nand he receives the people’s homage.”"
-    ]
-   }
-  ],
-  "gospel": [
-   {
-    "intro": "From the Gospel according to Matthew",
-    "ref": "1:1-17",
-    "text": [
-     "The book of the genealogy of Jesus Christ,\nthe son of David, the son of Abraham.",
-     "Abraham became the father of Isaac,\nIsaac the father of Jacob,\nJacob the father of Judah and his brothers.\nJudah became the father of Perez and Zerah,\nwhose mother was Tamar.\nPerez became the father of Hezron,\nHezron the father of Ram,\nRam the father of Amminadab.\nAmminadab became the father of Nahshon,\nNahshon the father of Salmon,\nSalmon the father of Boaz,\nwhose mother was Rahab.\nBoaz became the father of Obed,\nwhose mother was Ruth.\nObed became the father of Jesse,\nJesse the father of David the king.",
-     "David became the father of Solomon,\nwhose mother had been the wife of Uriah.\nSolomon became the father of Rehoboam,\nRehoboam the father of Abijah,\nAbijah the father of Asaph.\nAsaph became the father of Jehoshaphat,\nJehoshaphat the father of Joram,\nJoram the father of Uzziah.\nUzziah became the father of Jotham,\nJotham the father of Ahaz,\nAhaz the father of Hezekiah.\nHezekiah became the father of Manasseh,\nManasseh the father of Amos,\nAmos the father of Josiah.\nJosiah became the father of Jechoniah and his brothers\nat the time of the Babylonian exile.",
-     "After the Babylonian exile,\nJechoniah became the father of Shealtiel,\nShealtiel the father of Zerubbabel,\nZerubbabel the father of Abiud.\nAbiud became the father of Eliakim,\nEliakim the father of Azor,\nAzor the father of Zadok.\nZadok became the father of Achim,\nAchim the father of Eliud,\nEliud the father of Eleazar.\nEleazar became the father of Matthan,\nMatthan the father of Jacob,\nJacob the father of Joseph, the husband of Mary.\nOf her was born Jesus who is called the Christ.",
-     "Thus the total number of generations\nfrom Abraham to David\nis fourteen generations;\nfrom David to the Babylonian exile, fourteen generations;\nfrom the Babylonian exile to the Christ,\nfourteen generations."
-    ]
-   }
-  ],
-  "url": "https://www.vaticannews.va/en/word-of-the-day/2026/12/17.html"
- },
  "2026-12-18": {
   "title": "Friday of the Third Week of Advent",
   "readings": [
@@ -429,5 +402,28 @@
    }
   ],
   "url": "https://www.vaticannews.va/en/word-of-the-day/2027/01/01.html"
+ },
+ "2027-01-02": {
+  "title": "Memorial of Saints Basil the Great and Gregory Nazianzen, Bishops and Doctors of the Church",
+  "readings": [
+   {
+    "intro": "A reading from the First Letter of John",
+    "ref": "2:22-28",
+    "text": [
+     "Beloved:\nWho is the liar?\nWhoever denies that Jesus is the Christ.\nWhoever denies the Father and the Son, this is the antichrist.\nAnyone who denies the Son does not have the Father,\nbut whoever confesses the Son has the Father as well.\nLet what you heard from the beginning remain in you.\nIf what you heard from the beginning remains in you,\nthen you will remain in the Son and in the Father.\nAnd this is the promise that he made us: eternal life.\nI write you these things about those who would deceive you.\nAs for you,\nthe anointing that you received from him remains in you,\nso that you do not need anyone to teach you.\nBut his anointing teaches you about everything and is true and not false;\njust as it taught you, remain in him.",
+     "And now, children, remain in him,\nso that when he appears we may have confidence\nand not be put to shame by him at his coming."
+    ]
+   }
+  ],
+  "gospel": [
+   {
+    "intro": "From the Gospel according to John",
+    "ref": "1:19-28",
+    "text": [
+     "This is the testimony of John.\nWhen the Jews from Jerusalem sent priests and Levites to him\nto ask him, “Who are you?”\nhe admitted and did not deny it, but admitted,\n“I am not the Christ.”\nSo they asked him,\n“What are you then? Are you Elijah?”\nAnd he said, “I am not.”\n“Are you the Prophet?”\nHe answered, “No.”\nSo they said to him,\n“Who are you, so we can give an answer to those who sent us?\nWhat do you have to say for yourself?”\nHe said:\n“I am the voice of one crying out in the desert,\n‘Make straight the way of the Lord,’\nas Isaiah the prophet said.”\nSome Pharisees were also sent.\nThey asked him,\n“Why then do you baptize\nif you are not the Christ or Elijah or the Prophet?”\nJohn answered them,\n“I baptize with water;\nbut there is one among you whom you do not recognize,\nthe one who is coming after me,\nwhose sandal strap I am not worthy to untie.”\nThis happened in Bethany across the Jordan,\nwhere John was baptizing."
+    ]
+   }
+  ],
+  "url": "https://www.vaticannews.va/en/word-of-the-day/2027/01/02.html"
  }
 }
