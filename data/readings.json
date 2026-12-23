@@ -1,26 +1,4 @@
 {
- "2026-12-21": {
-  "title": "Monday of the Fourth Week of Advent",
-  "readings": [
-   {
-    "intro": "A reading from the Book of Zephaniah",
-    "ref": "3:14-18a",
-    "text": [
-     "Shout for joy, O daughter Zion!\nSing joyfully, O Israel!\nBe glad and exult with all your heart,\nO daughter Jerusalem!\nThe LORD has removed the judgment against you,\nhe has turned away your enemies;\nThe King of Israel, the LORD, is in your midst,\nyou have no further misfortune to fear.\nOn that day, it shall be said to Jerusalem:\nFear not, O Zion, be not discouraged!\nThe LORD, your God, is in your midst,\na mighty savior;\nHe will rejoice over you with gladness,\nand renew you in his love,\nHe will sing joyfully because of you,\nas one sings at festivals."
-    ]
-   }
-  ],
-  "gospel": [
-   {
-    "intro": "From the Gospel according to Luke",
-    "ref": "1:39-45",
-    "text": [
-     "Mary set out in those days\nand traveled to the hill country in haste\nto a town of Judah,\nwhere she entered the house of Zechariah\nand greeted Elizabeth.\nWhen Elizabeth heard Mary's greeting,\nthe infant leaped in her womb,\nand Elizabeth, filled with the Holy Spirit,\ncried out in a loud voice and said,\n\"Most blessed are you among women,\nand blessed is the fruit of your womb.\nAnd how does this happen to me,\nthat the mother of my Lord should come to me?\nFor at the moment the sound of your greeting reached my ears,\nthe infant in my womb leaped for joy.\nBlessed are you who believed\nthat what was spoken to you by the Lord\nwould be fulfilled.\""
-    ]
-   }
-  ],
-  "url": "https://www.vaticannews.va/en/word-of-the-day/2026/12/21.html"
- },
  "2026-12-22": {
   "title": "Tuesday of the Fourth Week of Advent",
   "readings": [
@@ -419,5 +397,36 @@
    }
   ],
   "url": "https://www.vaticannews.va/en/word-of-the-day/2027/01/05.html"
+ },
+ "2027-01-06": {
+  "title": "Epiphany of the Lord",
+  "readings": [
+   {
+    "intro": "A reading from the Book of Isaiah",
+    "ref": "",
+    "text": [
+     "(Is 60, 1-6)",
+     "Arise! Shine, for your light has come, the glory of the LORD has dawned upon you.\nThough darkness covers the earth, and thick clouds, the peoples,Upon you the LORD will dawn,and over you his glory will be seen. Nations shall walk by your light, kings by the radiance of your dawning. The Nations Come to Zion. Raise your eyes and look about; they all gather and come to you— Your sons from afar, your daughters in the arms of their nurses.Then you shall see and be radiant, your heart shall throb and overflow. For the riches of the sea shall be poured out before you, the wealth of nations shall come to you. Caravans of camels shall cover you, dromedaries of Midian and Ephah; All from Sheba shall come bearing gold and frankincense, and heralding the praises of the LORD."
+    ]
+   },
+   {
+    "intro": "A reading from the Letter to the Ephesians",
+    "ref": "",
+    "text": [
+     "(Ep 3, 2-3a.5-6)",
+     "If, as I suppose, you have heard of the stewardship* of God’s grace that was given to me for your benefit, [namely, that] the mystery* was made known to me by revelation, as I have written briefly earlier. When you read this you can understand my insight into the mystery of Christ, which was not made known to human beings in other generations as it has now been revealed to his holy apostles and prophets by the Spirit, that the Gentiles are coheirs, members of the same body, and copartners in the promise in Christ Jesus through the gospel."
+    ]
+   }
+  ],
+  "gospel": [
+   {
+    "intro": "From the Gospel according to Matthew",
+    "ref": "2:1-12",
+    "text": [
+     "When Jesus was born in Bethlehem of Judea, in the days of King Herod,* behold, magi from the east arrived in Jerusalem,\nsaying, “Where is the newborn king of the Jews? We saw his star* at its rising and have come to do him homage.”\nWhen King Herod heard this, he was greatly troubled, and all Jerusalem with him.\nAssembling all the chief priests and the scribes of the people, he inquired of them where the Messiah was to be born. They said to him, “In Bethlehem of Judea, for thus it has been written through the prophet: ‘And you, Bethlehem, land of Judah, are by no means least among the rulers of Judah; since from you shall come a ruler, who is to shepherd my people Israel.’” Then Herod called the magi secretly and ascertained from them the time of the star’s appearance. He sent them to Bethlehem and said, “Go and search diligently for the child. When you have found him, bring me word, that I too may go and do him homage.” After their audience with the king they set out. And behold, the star that they had seen at its rising preceded them, until it came and stopped over the place where the child was. They were overjoyed at seeing the star, and on entering the house they saw the child with Mary his mother. They prostrated themselves and did him homage. Then they opened their treasures and offered him gifts of gold, frankincense, and myrrh. And having been warned in a dream not to return to Herod, they departed for their country by another way."
+    ]
+   }
+  ],
+  "url": "https://www.vaticannews.va/en/word-of-the-day/2027/01/06.html"
  }
 }
