@@ -185,6 +185,7 @@ var docs=[
 { t: 'Magnificat', k: 'cards', kick: 'Canticle', note: 'Canticle of Mary', id: '1rj4HVOfRPnbiepk0JQ_1FNr6oGauFPyw' },
 { t: 'Benedictus', k: 'cards', kick: 'Canticle', note: 'Canticle of Zechariah', id: '1t6HBmshMc-XsJiqFV5iP4mt-TY9I45dF' },
 { t: 'Psalm 95', k: 'cards', kick: 'Psalm', note: 'Psalm card', id: '1dLR9jFGgEwcp9b3DInp3JEMHJkJjtt_X' },
+{ t: 'Te Deum', k: 'cards', kick: 'Hymn', note: 'Latin and English, folded card', url: '/documents/downloads/Te-Deum-Prayer-Card.pdf', pdf: '/documents/downloads/Te-Deum-Prayer-Card.pdf', thumbUrl: '/documents/downloads/Te-Deum-Prayer-Card.jpg' },
 { t: 'Song of Songs 5', k: 'cards', kick: 'Scripture', note: 'Song of Songs 5:2–8', id: '1Y0WlHPl0Oj7rUMQJSJUHukTBEiaDWLTU' },
 { t: 'Meditation Prayer', k: 'cards', kick: 'Method', note: 'Prayers before and after meditation', id: '1La3Dc8AE_LA4lnZdlO5wjkqkYUFPyPPp' },
 { t: 'Renouncing Lies', k: 'cards', kick: 'Spiritual Battle', note: 'Renouncing lies and focus in prayer', id: '1ZTwSkW2MFb0dsftc1qSbWjODr-6gXnJu' },
@@ -247,10 +248,10 @@ function render(){
 
   /* I. Card rack */
   $('rack').innerHTML=of('cards').map(function(d){
-    return '<a class="hc" href="'+esc(view(d))+'" target="_blank" rel="noopener" aria-label="'+esc(d.t)+', prayer card, opens in Google Drive"><span class="hc-in">'+
+    return '<a class="hc" href="'+esc(view(d))+'" target="_blank" rel="noopener" aria-label="'+esc(d.t)+', prayer card, opens '+(d.url?'the PDF':'in Google Drive')+'"><span class="hc-in">'+
       '<span class="hc-k">'+esc(d.kick)+'</span>'+
       '<span style="display:flex;flex-direction:column;align-items:center;gap:14px">'+CROSS+'<span class="hc-t">'+esc(d.t)+'</span></span>'+
-      '<span class="hc-f">Google Drive ↗</span></span></a>';
+      '<span class="hc-f">'+(d.url?'PDF':'Google Drive')+' ↗</span></span></a>';
   }).join('');
 
   /* II. Bookshelf */
