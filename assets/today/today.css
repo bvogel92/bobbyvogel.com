@@ -122,6 +122,10 @@
 .tp-num{color:var(--muted);text-align:right}
 .tp-foot{margin:0;font-size:15px;color:var(--muted)}
 
+.tp-verse{display:grid;grid-template-columns:1fr 1fr;gap:4px 28px}
+.tp-hymn .tp-verse+.tp-verse,.tp-hymn .tp-note{border-top:1px solid var(--line);padding-top:12px}
+.tp-hymn .tp-verse p{padding-left:1em;text-indent:-1em}
+button.tp-inl{display:inline;padding:0;border:0;background:none;color:var(--red);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
 @media (max-width:900px){
   .tp-brief,.tp-brief.two{grid-template-columns:minmax(0,1fr)}
   .tp-brief .tp-ordo{border-top:1px solid var(--line);padding-top:16px}
@@ -130,6 +134,7 @@
   .tp-tabs button{flex:0 0 136px;scroll-snap-align:start}
 }
 @media (max-width:600px){
+  .tp-verse{grid-template-columns:1fr;gap:10px}
   .tp-sec{padding-left:0!important;padding-right:0!important}
   .tp{border-left:0;border-right:0;border-radius:0;padding:24px 20px}
   .tp-tabs{margin:0 -20px;padding:3px 20px 8px;scroll-padding-left:20px}

@@ -5,7 +5,7 @@
   'use strict';
   var root = document.getElementById('today');
   if (!root || !window.Indulgences) return;
-  var I = window.Indulgences, MANUAL = 'https://indulgences.bobbyvogel.com/', MART = 'https://martyrology.bobbyvogel.com/';
+  var I = window.Indulgences, MANUAL = 'https://indulgences.bobbyvogel.com/', MART = 'https://martyrology.bobbyvogel.com/', TE_DEUM = '/documents/downloads/Te-Deum-Prayer-Card.pdf';
   var RANK = { S: 'Solemnity', F: 'Feast', M: 'Memorial', O: 'Optional memorial', U: 'Sunday', D: 'Weekday', C: 'Commemoration', X: 'Observance', A: 'All Souls' };
   var COLOR = { w: 'White', r: 'Red', g: 'Green', v: 'Violet', p: 'Rose' };
 
@@ -93,6 +93,31 @@
     return box;
   }
 
+  // ---- The Te Deum: Latin (Liturgia Horarum) beside Lord Bute's English, which is out of copyright. The new ICEL text isn't, so it can't go here. ----
+  function openTeDeum() {
+    if (document.querySelector('.tp-dlg')) return;
+    load('tedeum', '/data/te-deum.json').then(function (t) {
+      if (!t) { window.open(TE_DEUM, '_blank', 'noopener'); return; }
+      if (document.querySelector('.tp-dlg[open]')) return;
+      var dlg = el('dialog', 'tp-dlg'), close = button('✕', function () { dlg.close(); }, 'tp-x', 'Close');
+      // No lang="la" here: EB Garamond then swaps every u for v ("Devm lavdámvs").
+      var col = function (lines) { return el('div', '', lines.map(function (x) { return el('p', '', x); })); };
+      dlg.setAttribute('aria-label', 'Te Deum');
+      dlg.addEventListener('close', function () { dlg.remove(); });
+      dlg.append(el('div', 'tp-dw',
+        el('header', 'tp-dh', el('div', '', el('h2', '', 'Te Deum'), el('p', '', link('Printable card (PDF) ↗', TE_DEUM))), close),
+        el('section', 'tp-hymn', t.parts.map(function (p, i) {
+          return [i === t.parts.length - 1 ? el('p', 'tp-note', 'This last part may be left out.') : null, el('div', 'tp-verse', col(p.la), col(p.en))];
+        }).reduce(function (a, b) { return a.concat(b); }, [])),
+        el('p', 'tp-foot', 'Said or sung at the end of the Office of Readings on Sundays outside Lent, in the octaves of Christmas and Easter, and on solemnities and feasts. English from The Roman Breviary, translated by John, Marquess of Bute (1879).')));
+      document.body.append(dlg);
+      dlg.showModal(); dlg.scrollTop = 0;
+    });
+  }
+  function work(text) { // "Te Deum" inside an indulgence opens the hymn too
+    return text.split('Te Deum').reduce(function (a, x, i) { return a.concat(i ? [button('Te Deum', openTeDeum, 'tp-inl')] : [], [x]); }, []);
+  }
+
   // ---- Indulgences ----
   function cite(src) { // "conc. 26 §1, 2°" and "N20 §2" link to that section of the Manual
     var out = [], re = /conc\. (\d+)(?: §\d+)?|N(\d+)(?: §\d+)?|(?:appended )?decree on Divine Mercy \(2002\)/g, i = 0, m;
@@ -109,7 +134,7 @@
   var chip = function (k) { return el('span', 'tp-chip ' + k, k === 'P' ? 'Plenary' : 'Partial'); };
   function works(list) {
     var many = list.some(function (x) { return x.kind !== list[0].kind; });
-    return list.map(function (x) { return el('li', '', many ? [chip(x.kind === 'Plenary' ? 'P' : 'p'), ' '] : null, x.work, srcSpan(x.src)); });
+    return list.map(function (x) { return el('li', '', many ? [chip(x.kind === 'Plenary' ? 'P' : 'p'), ' '] : null, work(x.work), srcSpan(x.src)); });
   }
   var everyday = function () { return I.everyday.map(function (x) { return el('li', '', x[1], srcSpan('conc. ' + x[0])); }); };
 
@@ -171,7 +196,7 @@
 
   // ---- The Ordo in plain words (scripts/build_ordo.py) ----
   var ordo = {}, notes = { months: {}, days: {} };
-  // The Ordo's own marks. Each tag opens a line saying what it means.
+  // The Ordo's own marks. Each tag opens a line saying what it means; Te Deum opens the hymn.
   var DOTS = { White: 'w', Red: 'r', Green: 'g', Violet: 'v', Rose: 'p', Black: 'k' };
   var MEANS = {
     'Pro populo': 'The pastor offers a Mass today for the people of the parish.',
@@ -182,8 +207,7 @@
     R1: 'A funeral Mass is allowed. Other Masses for the dead are not.',
     R2: 'A funeral Mass is allowed, and a Mass on news of a death, at the final burial or on the first anniversary.',
     R3: 'All Masses for the dead are allowed, including on an ordinary day.',
-    'No funeral Mass': 'A funeral may be held today with a Liturgy of the Word, without Mass.',
-    'Te Deum': 'The hymn “We praise you, O God” is said or sung at the Office of Readings.'
+    'No funeral Mass': 'A funeral may be held today with a Liturgy of the Word, without Mass.'
   };
   function tagRow(d) {
     var list = (notes.days[d] || [[]])[0];
@@ -191,6 +215,10 @@
     var why = el('p', 'tp-why'), row = el('div', 'tp-tags');
     why.hidden = true; why.setAttribute('aria-live', 'polite');
     list.forEach(function (t) {
+      if (t === 'Te Deum') {
+        var h = button(t, openTeDeum, 'tp-tag'); h.title = 'Read the hymn in Latin and English'; h.setAttribute('aria-haspopup', 'dialog');
+        row.append(h); return;
+      }
       var c = DOTS[t.split(' (')[0]], m = MEANS[t];
       if (!m) { row.append(el('span', 'tp-tag', c ? dot(c) : null, t)); return; }
       var b = button(t, function () {
@@ -286,7 +314,7 @@
     var links = read.querySelector('.tp-links'); if (read.querySelector('.rd')) links.remove(); else [].slice.call(links.children, 1).forEach(function (a) { a.remove(); });
     var note = read.querySelector('.tp-note'); if (note) note.remove();
     var ind = el('div', 'tp-ind' + (list.length ? ' has' : ''), el('p', 'tp-lab', 'Indulgences'), el('h3', '', list.length ? 'Plenary indulgence today' : 'No special plenary indulgence today'),
-      list.length ? el('ul', 'works', list.map(function (x) { return el('li', '', x.work); })) : el('p', '', 'Any day: half an hour of adoration or Scripture, the Way of the Cross, or the Rosary in church, as a family or with others.'),
+      list.length ? el('ul', 'works', list.map(function (x) { return el('li', '', work(x.work)); })) : el('p', '', 'Any day: half an hour of adoration or Scripture, the Way of the Cross, or the Rosary in church, as a family or with others.'),
       el('p', 'tp-note', 'Under the usual conditions.'));
     var more = button('See the full day and week', function () { open = true; week = 0; sel = today; draw(); root.querySelector('.tp-close').focus({ preventScroll: true }); }, 'tp-all tp-more');
     more.setAttribute('aria-expanded', 'false');
