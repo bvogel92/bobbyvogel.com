@@ -1,6 +1,6 @@
 /* The Today panel on the home page. */
 .tp{--red:#A51C1C;--gold:#C9A227;--gold-ink:#6F5608;--line:#E3D9C6;--card:#FFFDF8;--muted:#6B6253;
-  border:1.5px solid var(--red);border-radius:6px;background:var(--card);padding:28px;display:grid;gap:22px;min-height:420px;align-content:start}
+  border:1.5px solid var(--red);border-radius:6px;background:var(--card);padding:28px;display:grid;gap:22px;min-height:300px;align-content:start}
 .tp *{box-sizing:border-box}
 .tp button{font:inherit;color:inherit;cursor:pointer}
 .tp button:focus-visible,.tp a:focus-visible,.tp summary:focus-visible,.tp-dlg button:focus-visible,.tp-dlg a:focus-visible,.tp-dlg summary:focus-visible{outline:2px solid var(--red);outline-offset:2px}
@@ -74,6 +74,20 @@
 .tp-mart li summary{cursor:pointer}
 .tp-mart li p{margin:4px 0 6px 18px;font-size:16px;line-height:1.45}
 
+/* The brief card */
+.tp-brief{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 32px;align-items:start}
+.tp-brief.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tp-brief>*{grid-area:auto}
+.tp-b1{display:grid;gap:16px}
+.tp-b1>*{grid-area:auto}
+.tp-brief .tp-feast h2{font-size:30px}
+.tp-brief .tp-ind h3{font-size:22px}
+.tp-brief .tp-ordo{border:0;padding:0}
+.tp-brief .tp-ordo dl{columns:1;display:grid;gap:9px}
+.tp-brief .tp-ordo dl div{padding:0;display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:10px;align-items:baseline}
+.tp-brief .tp-ordo dt{font-size:17px}
+.tp-brief .tp-ordo dd{line-height:1.3}
+
 /* The full list of indulgences for a day */
 .tp-dlg{--red:#A51C1C;--gold:#C9A227;--line:#E3D9C6;--muted:#6B6253;width:min(860px,100vw);max-width:100vw;height:100dvh;max-height:100dvh;margin:0 auto;padding:0;border:0;background:#FBF8F1;color:#111;font-family:'EB Garamond',Garamond,Georgia,serif;font-size:18px;line-height:1.45}
 .tp-dlg::backdrop{background:rgb(0 0 0/.5)}
@@ -98,6 +112,8 @@
 .tp-foot{margin:0;font-size:15px;color:var(--muted)}
 
 @media (max-width:900px){
+  .tp-brief,.tp-brief.two{grid-template-columns:minmax(0,1fr)}
+  .tp-brief .tp-ordo{border-top:1px solid var(--line);padding-top:16px}
   .tp-day{grid-template-columns:minmax(0,1fr);grid-template-areas:"feast" "ind" "read" "ordo" "mart";grid-template-rows:none}
   .tp-tabs{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding:3px 3px 8px;margin:0 -3px}
   .tp-tabs button{flex:0 0 136px;scroll-snap-align:start}

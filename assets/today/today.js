@@ -1,4 +1,4 @@
-// The Today panel on the home page: the day's celebration, plenary indulgence, readings and Roman Martyrology,
+// The Today panel on the home page: a brief card for today that opens into the full view, with the day's celebration, plenary indulgence, readings and Roman Martyrology,
 // a week at a time. Data: data/calendar/<year>.json (scripts/build_calendar.js), data/readings.json
 // (scripts/build_readings.py, daily), data/ordo.json (scripts/build_ordo.py), assets/today/indulgences.js, and martyrology.bobbyvogel.com for the saints.
 (function () {
@@ -232,13 +232,38 @@
     return det;
   }
 
-  // ---- Panel ----
+  // ---- Brief card: today only ----
+  var open = false;
+  function brief(rows) { // the Ordo's sentences, cut down to the choice each one leaves
+    var get = {}; rows.forEach(function (x) { get[x[0]] = x[1]; });
+    var yes = function (t) { return /^(Funeral Masses are allowed|Allowed)/.test(t) ? 'Allowed' : /^Only for a real need/.test(t) ? 'Only for a real need' : /^Only for a serious/.test(t) ? 'Only with the bishop’s permission' : /, except the ritual/.test(t) ? 'Only the day’s own rite' : 'Not allowed'; };
+    var pf = (get.Preface || '').replace(/^No particular preface is assigned.*/, 'Your choice; none is assigned').replace(/ Eucharistic Prayer IV.*/, '').replace(/^Your choice: (.)/, function (_, c) { return c.toUpperCase(); }).replace(/\.$/, '');
+    return [['Color', get.Color.replace(/ for the weekday\. If you keep an optional memorial instead: /, '; or, for an optional memorial, ').replace(/\.$/, '')], /^(There is no Mass|Only two)/.test(get.Mass) ? ['Mass', get.Mass.split('. ')[0].replace(/\.$/, '')] : null, pf ? ['Preface', pf] : null,
+      ['Ritual Masses', yes(get['Ritual Masses'])], ['Votive Masses', yes(get['Votive Masses'])], ['Funeral Mass', yes(get.Funerals)],
+      get['Also today'] ? ['Also today', get['Also today']] : null, get['This evening'] ? ['This evening', get['This evening']] : null].filter(Boolean);
+  }
+  function drawBrief() {
+    var d = today, list = I.forDay(d).filter(function (x) { return x.kind === 'Plenary'; }), rows = ordo[d], read = readingBlock(d);
+    var links = read.querySelector('.tp-links'); if (read.querySelector('.rd')) links.remove(); else [].slice.call(links.children, 1).forEach(function (a) { a.remove(); });
+    var note = read.querySelector('.tp-note'); if (note) note.remove();
+    var ind = el('div', 'tp-ind' + (list.length ? ' has' : ''), el('p', 'tp-lab', 'Indulgences'), el('h3', '', list.length ? 'Plenary indulgence today' : 'No special plenary indulgence today'),
+      list.length ? el('ul', 'works', list.map(function (x) { return el('li', '', x.work); })) : el('p', '', 'Any day: half an hour of adoration or Scripture, the Way of the Cross, or the Rosary in church, as a family or with others.'),
+      el('p', 'tp-note', 'Under the usual conditions.'));
+    var more = button('See the full day and week', function () { open = true; week = 0; sel = today; draw(); root.querySelector('.tp-close').focus({ preventScroll: true }); }, 'tp-all tp-more');
+    more.setAttribute('aria-expanded', 'false');
+    root.replaceChildren(el('div', 'tp-brief' + (rows ? '' : ' two'), el('div', 'tp-b1', feastBlock(d), read), ind,
+      rows ? el('div', 'tp-ordo', el('h3', 'tp-lab', 'Celebrating Mass'), el('dl', '', brief(rows).map(function (x) { return el('div', '', el('dt', '', x[0]), el('dd', '', x[1])); }))) : null), more);
+  }
+  function shut() { open = false; week = 0; sel = today; draw(); root.querySelector('.tp-more').focus({ preventScroll: true }); root.scrollIntoView({ block: 'nearest' }); }
+
+  // ---- Full panel ----
   function pick(d, focus) { sel = d; draw(); if (focus) root.querySelector('.tp-tabs [aria-pressed="true"]').focus({ preventScroll: true }); }
   function go(n, label) {
     week = n; sel = add(today, week * 7);
     loadYears().then(function () { draw(); var b = root.querySelector('[aria-label="' + label + '"]') || root.querySelector('.tp-week button'); b.focus({ preventScroll: true }); });
   }
   function draw() {
+    if (!open) return drawBrief();
     var days = [0, 1, 2, 3, 4, 5, 6].map(function (k) { return add(today, week * 7 + k); }), short = { month: 'short', day: 'numeric' };
     var old = root.querySelector('.tp-tabs'), left = old ? old.scrollLeft : 0, sameWeek = old && old.dataset.week === String(week);
     var tabs = el('div', 'tp-tabs', days.map(function (d) {
@@ -255,7 +280,8 @@
         el('div', 'tp-week', button('‹ Previous', function () { go(week - 1, 'Previous week'); }, '', 'Previous week'),
           el('span', '', fmt(days[0], short) + ' – ' + fmt(days[6], short)),
           button('Next ›', function () { go(week + 1, 'Next week'); }, '', 'Next week'),
-          week || sel !== today ? button('Today', function () { go(0, 'Next week'); }, '', 'Back to today') : null)),
+          week || sel !== today ? button('Today', function () { go(0, 'Next week'); }, '', 'Back to today') : null,
+          (function () { var b = button('Show less', shut, 'tp-close'); b.setAttribute('aria-expanded', 'true'); return b; })())),
       tabs, el('div', 'tp-day', feastBlock(sel), indulgenceBlock(sel), readingBlock(sel), ordoBlock(sel) || '', martyrologyBlock(sel)));
     if (sameWeek) tabs.scrollLeft = left;
   }
