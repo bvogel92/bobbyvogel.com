@@ -199,10 +199,7 @@
     } else box.append(el('p', 'tp-note', us
       ? 'The Church in the United States keeps this day differently from the calendar Vatican News follows. The US readings are at USCCB.'
       : 'The readings for this day aren’t saved here. These links open them.'));
-    box.append(el('div', 'tp-links', link('USCCB readings ↗', usccb), us ? null : link('Vatican News ↗', vatican),
-      link('Hallow ↗', 'https://hallow.com/bible/daily-readings/' + d + '/'),
-      link('Office of Readings, iBreviary ↗', 'https://www.ibreviary.com/m2/breviario.php?s=ufficio_delle_letture&date=' + d + '&lang=en'),
-      d === today ? link('Liturgy of the Hours, Universalis ↗', 'https://universalis.com/today.htm') : null));
+    box.append(el('div', 'tp-links', link('USCCB readings ↗', usccb), us ? null : link('Vatican News ↗', vatican)));
     return box;
   }
 
