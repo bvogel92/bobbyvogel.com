@@ -21,7 +21,7 @@
 .tp-tabs .n.lo{font-style:italic}
 .tp-dot{display:inline-block;width:12px;height:12px;border-radius:50%;border:1px solid #B9AD95;flex:none}
 .tp-tabs [aria-pressed="true"] .tp-dot{border-color:#fff}
-.tp-dot.w{background:#fff}.tp-dot.r{background:#A51C1C}.tp-dot.g{background:#2F6B3A}.tp-dot.v{background:#5B2A86}.tp-dot.p{background:#D98CAB}
+.tp-dot.w{background:#fff}.tp-dot.r{background:#A51C1C}.tp-dot.g{background:#2F6B3A}.tp-dot.v{background:#5B2A86}.tp-dot.p{background:#D98CAB}.tp-dot.k{background:#111}
 .tp-chip{display:inline-block;padding:1px 9px;border-radius:999px;font-size:13px;font-weight:600;line-height:1.5;white-space:nowrap;background:#EFE7D6;color:#3B342A}
 .tp-chip.P{background:var(--gold);color:#1F1700}
 .tp-chip.now{background:var(--red);color:#fff}
@@ -45,7 +45,12 @@
 .tp-links{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:16px;padding-top:4px}
 .tp-links a{text-decoration:none}
 
-.tp-ind{grid-area:ind;align-self:start;border:1px solid var(--line);border-radius:6px;padding:20px 22px;display:grid;gap:12px;background:#FBF8F1}
+.tp-side{grid-area:ind;display:grid;gap:22px;align-content:start}
+.tp-pope{display:grid;gap:8px}
+.tp-pope p,.tp-blurb p{margin:0;font-size:17px;line-height:1.42}
+.tp-pope b{font-weight:600}
+.tp-blurb{display:grid;gap:8px;margin-top:4px}
+.tp-ind{align-self:start;border:1px solid var(--line);border-radius:6px;padding:20px 22px;display:grid;gap:12px;background:#FBF8F1}
 .tp-ind.has{border-color:var(--gold);background:#FBF3DC}
 .tp-ind h3{margin:0;font-size:25px;line-height:1.2;font-weight:600}
 .tp-ind p{margin:0;font-size:17px;line-height:1.42}
@@ -61,6 +66,12 @@
 .tp .tp-all:hover{background:var(--red);color:#fff}
 
 .tp-ordo{grid-area:ordo;border-top:1px solid var(--line);padding-top:16px;display:grid;gap:12px}
+.tp-marks{display:grid;gap:8px}
+.tp-tags{display:flex;flex-wrap:wrap;gap:6px}
+.tp-tag{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 11px;border:1px solid #D8CCB4;border-radius:999px;background:#FBF8F1;line-height:1.2}
+.tp .tp-tag{font-size:15px;font-weight:600}
+.tp button.tp-tag:hover,.tp button.tp-tag[aria-expanded="true"]{border-color:var(--red);color:var(--red)}
+.tp-why{margin:0;font-size:16px;line-height:1.4}
 .tp-ordo dl{margin:0;columns:2;column-gap:36px}
 .tp-ordo dl div{break-inside:avoid;padding:0 0 14px}
 .tp-ordo dt{font-size:18px;font-weight:600}

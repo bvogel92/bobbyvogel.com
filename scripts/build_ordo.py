@@ -8,9 +8,13 @@ here. Only its marks are read: colour, rank, the V and R marks, and the abbrevia
 below are our own, after the General Instruction of the Roman Missal (GIRM 346-347, 355, 363-365, 371-381).
 The run stops if the book uses an abbreviation this script doesn't know, so nothing is guessed.
 
-Output: {"YYYY-MM-DD": [[label, sentence], ...]}
+Output: data/ordo.json      {"YYYY-MM-DD": [[label, sentence], ...]}
+        data/ordo-notes.json {"months": {"YYYY-MM": [title, the Pope's prayer intention as his Prayer Network publishes it]},
+                              "days": {"YYYY-MM-DD": [tags, blurb on the readings, blurb on the saints]}}
+The blurbs are our own and are kept in scripts/ordo_blurbs.tsv (date, readings, saints), one line for each day. The run
+stops if a day has none, or if one repeats seven words in a row from the book.
 """
-import argparse, json, re, sys
+import argparse, json, os, re, sys
 from datetime import date
 
 COLOR = {"Wh": "White", "Vi": "Violet", "Rose": "Rose", "Gr": "Green", "Rd": "Red", "Bl": "Black"}
@@ -226,15 +230,56 @@ def rows(day, o):
     return out
 
 
+RANK = {"S": "Solemnity", "F": "Feast", "M": "Memorial", "m": "Optional memorial"}
+
+
+def tags(day, o):
+    """The day's marks as the Ordo gives them: rank, colours, V and R, Te Deum."""
+    b, _ = block(o)
+    out = ["Pro populo"] if o.get("obligation") or b.get("obligation") else []
+    for m in b["note"].split("·"):
+        m = m.strip()
+        c = re.fullmatch(r"(Wh|Vi|Rose|Gr|Rd|Bl)( \(.+\))?", m)
+        if m in RANK: new = [RANK[m]]
+        elif c: new = [COLOR[c[1]] + (c[2] or "")]
+        elif re.fullmatch(r"(V\d)? ?(R\d)?", m): new = re.findall(r"[VR]\d", m)
+        else: unknown(day, m)
+        out += [x for x in new if x not in out]
+    if not re.search(r"R\d", b["note"]): out.append("No funeral Mass")
+    if b.get("teDeum"): out.append("Te Deum")
+    return out
+
+
+def blurbs():
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ordo_blurbs.tsv")
+    return {d: [r, s] for d, r, s in (l.rstrip("\n").split("\t") for l in open(path, encoding="utf-8"))}
+
+
+def copied(text, o):
+    book = " ".join(str(b.get(k, "")) for b in [o, *o.get("more", [])] for k in ("precis", "notes"))
+    words = lambda t: re.findall(r"\w+", t.lower())
+    a, b = words(text), " " + " ".join(words(book)) + " "
+    return next((" ".join(a[i:i + 7]) for i in range(len(a) - 6) if " " + " ".join(a[i:i + 7]) + " " in b), None)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("ordo", nargs="+"); ap.add_argument("-o", "--output", default="data/ordo.json")
     a = ap.parse_args()
-    days = {}
+    days, notes, months, ours = {}, {}, {}, blurbs()
     for f in a.ordo:
-        for d, o in json.load(open(f, encoding="utf-8"))["days"].items(): days[d] = rows(d, o)
+        book = json.load(open(f, encoding="utf-8"))
+        for m, x in book["months"].items(): months[m] = re.split(r"(?<=\.) (?=Let us pray)", x["intention"], maxsplit=1)
+        for d, o in book["days"].items():
+            days[d] = rows(d, o)
+            if d not in ours: sys.exit(f"{d}: no blurb in scripts/ordo_blurbs.tsv")
+            if copied(" ".join(ours[d]), o): sys.exit(f"{d}: the blurb repeats the book: {copied(' '.join(ours[d]), o)!r}")
+            notes[d] = [tags(d, o), *ours[d]]
     with open(a.output, "w", encoding="utf-8") as fh:
         fh.write("{\n" + ",\n".join(json.dumps(d) + ":" + json.dumps(days[d], ensure_ascii=False, separators=(",", ":")) for d in sorted(days)) + "\n}\n")
+    line = lambda x: ",\n".join(json.dumps(k) + ":" + json.dumps(x[k], ensure_ascii=False, separators=(",", ":")) for k in sorted(x))
+    with open(os.path.join(os.path.dirname(a.output), "ordo-notes.json"), "w", encoding="utf-8") as fh:
+        fh.write('{"months":{\n' + line(months) + '\n},\n"days":{\n' + line(notes) + "\n}}\n")
     print(len(days), "days", min(days), "to", max(days))
 
 

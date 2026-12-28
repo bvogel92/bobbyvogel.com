@@ -1,6 +1,6 @@
 // The Today panel on the home page: a brief card for today that opens into the full view, with the day's celebration, plenary indulgence, readings and Roman Martyrology,
 // a week at a time. Data: data/calendar/<year>.json (scripts/build_calendar.js), data/readings.json
-// (scripts/build_readings.py, daily), data/ordo.json (scripts/build_ordo.py), assets/today/indulgences.js, and martyrology.bobbyvogel.com for the saints.
+// (scripts/build_readings.py, daily), data/ordo.json and data/ordo-notes.json (scripts/build_ordo.py), assets/today/indulgences.js, and martyrology.bobbyvogel.com for the saints.
 (function () {
   'use strict';
   var root = document.getElementById('today');
@@ -89,6 +89,7 @@
     if (l.length > 1) box.append(el('ul', 'tp-cel', l.slice(1).map(function (x) {
       return el('li', '', dot(x[2]), el('span', '', x[1] + ' ', el('i', 'k', RANK[x[0]].toLowerCase())));
     })));
+    box.append(blurb(d, !open) || '');
     return box;
   }
 
@@ -169,13 +170,54 @@
   }
 
   // ---- The Ordo in plain words (scripts/build_ordo.py) ----
-  var ordo = {};
+  var ordo = {}, notes = { months: {}, days: {} };
+  // The Ordo's own marks. Each tag opens a line saying what it means.
+  var DOTS = { White: 'w', Red: 'r', Green: 'g', Violet: 'v', Rose: 'p', Black: 'k' };
+  var MEANS = {
+    'Pro populo': 'The pastor offers a Mass today for the people of the parish.',
+    Solemnity: 'The highest rank of celebration.', Feast: 'The second rank of celebration, below a solemnity.', Memorial: 'A saint’s day that is kept everywhere the calendar gives it.', 'Optional memorial': 'A saint’s day that may be kept or left out.',
+    V1: 'Ritual Masses, such as weddings, are allowed. Votive Masses and Masses for particular needs only at the bishop’s direction or with his permission.',
+    V2: 'Ritual Masses are allowed. Votive Masses and Masses for particular needs are allowed for a real need, as the pastor or the priest celebrating judges.',
+    V3: 'Ritual Masses, votive Masses and Masses for particular needs are all allowed.',
+    R1: 'A funeral Mass is allowed. Other Masses for the dead are not.',
+    R2: 'A funeral Mass is allowed, and a Mass on news of a death, at the final burial or on the first anniversary.',
+    R3: 'All Masses for the dead are allowed, including on an ordinary day.',
+    'No funeral Mass': 'A funeral may be held today with a Liturgy of the Word, without Mass.',
+    'Te Deum': 'The hymn “We praise you, O God” is said or sung at the Office of Readings.'
+  };
+  function tagRow(d) {
+    var list = (notes.days[d] || [[]])[0];
+    if (!list.length) return null;
+    var why = el('p', 'tp-why'), row = el('div', 'tp-tags');
+    why.hidden = true; why.setAttribute('aria-live', 'polite');
+    list.forEach(function (t) {
+      var c = DOTS[t.split(' (')[0]], m = MEANS[t];
+      if (!m) { row.append(el('span', 'tp-tag', c ? dot(c) : null, t)); return; }
+      var b = button(t, function () {
+        var on = b.getAttribute('aria-expanded') === 'true';
+        row.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-expanded', 'false'); });
+        b.setAttribute('aria-expanded', String(!on));
+        why.hidden = on; why.replaceChildren(el('b', '', t), ' ' + m);
+      }, 'tp-tag');
+      b.setAttribute('aria-expanded', 'false'); b.title = m; row.append(b);
+    });
+    return el('div', 'tp-marks', row, why);
+  }
+  function blurb(d, short) { // the brief card keeps the saints' line for days that are kept as theirs
+    var n = notes.days[d], main = (calendar[d] || [])[0];
+    if (!n) return null;
+    return el('div', 'tp-blurb', el('p', '', n[1]), n[2] && !(short && main && 'SFMUA'.indexOf(main[0]) < 0) ? el('p', '', n[2]) : null);
+  }
+  function popeBlock(d) {
+    var m = notes.months[d.slice(0, 7)];
+    return m ? el('div', 'tp-pope', el('h3', 'tp-lab', 'Pope’s ' + fmt(d, { month: 'long' }) + ' intention'), el('p', '', el('b', '', m[0]), m[1] ? ' ' + m[1] : '')) : null;
+  }
   function ordoBlock(d) {
     var rows = ordo[d], last = Object.keys(ordo).pop();
     if (!rows && !(last && d > last)) return null;
     var box = el('div', 'tp-ordo', el('div', 'tp-head', el('h3', 'tp-lab', 'Celebrating Mass ' + (d === today ? 'today' : 'this day'))));
     if (!rows) box.append(el('p', 'tp-note', 'The Ordo for this day hasn’t been added yet.'));
-    else box.append(el('dl', '', rows.map(function (r) { return el('div', '', el('dt', '', r[0]), el('dd', '', r[1])); })),
+    else box.append(tagRow(d) || '', el('dl', '', rows.map(function (r) { return el('div', '', el('dt', '', r[0]), el('dd', '', r[1])); })),
       el('p', 'tp-note', 'Summarized from the Ordo for the Province of Indianapolis.'));
     return box;
   }
@@ -248,8 +290,8 @@
       el('p', 'tp-note', 'Under the usual conditions.'));
     var more = button('See the full day and week', function () { open = true; week = 0; sel = today; draw(); root.querySelector('.tp-close').focus({ preventScroll: true }); }, 'tp-all tp-more');
     more.setAttribute('aria-expanded', 'false');
-    root.replaceChildren(el('div', 'tp-brief' + (rows ? '' : ' two'), el('div', 'tp-b1', feastBlock(d), read), ind,
-      rows ? el('div', 'tp-ordo', el('h3', 'tp-lab', 'Celebrating Mass'), el('dl', '', brief(rows).map(function (x) { return el('div', '', el('dt', '', x[0]), el('dd', '', x[1])); }))) : null), more);
+    root.replaceChildren(el('div', 'tp-brief' + (rows ? '' : ' two'), el('div', 'tp-b1', feastBlock(d), read), el('div', 'tp-b1', ind, popeBlock(d)),
+      rows ? el('div', 'tp-ordo', el('h3', 'tp-lab', 'Celebrating Mass'), tagRow(d), el('dl', '', brief(rows).map(function (x) { return el('div', '', el('dt', '', x[0]), el('dd', '', x[1])); }))) : null), more);
   }
   function shut() { open = false; week = 0; sel = today; draw(); root.querySelector('.tp-more').focus({ preventScroll: true }); root.scrollIntoView({ block: 'nearest' }); }
 
@@ -279,13 +321,14 @@
           button('Next ›', function () { go(week + 1, 'Next week'); }, '', 'Next week'),
           week || sel !== today ? button('Today', function () { go(0, 'Next week'); }, '', 'Back to today') : null,
           (function () { var b = button('Show less', shut, 'tp-close'); b.setAttribute('aria-expanded', 'true'); return b; })())),
-      tabs, el('div', 'tp-day', feastBlock(sel), indulgenceBlock(sel), readingBlock(sel), ordoBlock(sel) || '', martyrologyBlock(sel)));
+      tabs, el('div', 'tp-day', feastBlock(sel), el('div', 'tp-side', indulgenceBlock(sel), popeBlock(sel)), readingBlock(sel), ordoBlock(sel) || '', martyrologyBlock(sel)));
     if (sameWeek) tabs.scrollLeft = left;
   }
 
   loadYears().then(draw);
   load('readings', '/data/readings.json').then(function (d) { if (d) { readings = d; loadYears().then(draw); } });
   load('ordo', '/data/ordo.json').then(function (d) { if (d) { ordo = d; loadYears().then(draw); } });
+  load('notes', '/data/ordo-notes.json').then(function (d) { if (d) { notes = d; loadYears().then(draw); } });
   // A page left open overnight moves on to the new day.
   document.addEventListener('visibilitychange', function () {
     var n = iso(new Date());
