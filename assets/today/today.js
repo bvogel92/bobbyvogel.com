@@ -93,7 +93,7 @@
     return box;
   }
 
-  // ---- The Te Deum: Latin (Liturgia Horarum) beside Lord Bute's English, which is out of copyright. The new ICEL text isn't, so it can't go here. ----
+  // ---- The Te Deum: Latin (Liturgia Horarum) beside ICEL's English. ICEL's publication policy lets a free, non-commercial site show it, word for word and with the notice below. That doesn't cover printed cards, so the PDF uses Lord Bute's 1879 English. ----
   function openTeDeum() {
     if (document.querySelector('.tp-dlg')) return;
     load('tedeum', '/data/te-deum.json').then(function (t) {
@@ -105,11 +105,11 @@
       dlg.setAttribute('aria-label', 'Te Deum');
       dlg.addEventListener('close', function () { dlg.remove(); });
       dlg.append(el('div', 'tp-dw',
-        el('header', 'tp-dh', el('div', '', el('h2', '', 'Te Deum'), el('p', '', link('Printable card (PDF) ↗', TE_DEUM))), close),
+        el('header', 'tp-dh', el('div', '', el('h2', '', 'Te Deum'), el('p', '', link('Printable card, in Latin and an 1879 English (PDF) ↗', TE_DEUM))), close),
         el('section', 'tp-hymn', t.parts.map(function (p, i) {
           return [i === t.parts.length - 1 ? el('p', 'tp-note', 'This last part may be left out.') : null, el('div', 'tp-verse', col(p.la), col(p.en))];
         }).reduce(function (a, b) { return a.concat(b); }, [])),
-        el('p', 'tp-foot', 'Said or sung at the end of the Office of Readings on Sundays outside Lent, in the octaves of Christmas and Easter, and on solemnities and feasts. English from The Roman Breviary, translated by John, Marquess of Bute (1879).')));
+        el('p', 'tp-foot', 'Said or sung at the end of the Office of Readings on Sundays outside Lent, in the octaves of Christmas and Easter, and on solemnities and feasts. English translation of the Te Deum from The Divine Office Hymnal © 2023, International Commission on English in the Liturgy Corporation. All rights reserved.')));
       document.body.append(dlg);
       dlg.showModal(); dlg.scrollTop = 0;
     });
