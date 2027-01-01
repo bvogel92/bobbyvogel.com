@@ -25,7 +25,7 @@ async function piece(k,n){const c=await caches.open(STORE),url=k.base+n;let r=aw
 const page=(code,t)=>new Response(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${t}</title><body style="font:20px Georgia,serif;margin:15vh auto;max-width:30em;padding:0 20px;background:#FBF8F1"><p>${t}</p><p><a href="/" style="color:#A51C1C">Home</a></p>`,{status:code,headers:{'Content-Type':'text/html; charset=utf-8'}});
 async function answer(req,path){
   const k=await key();
-  if(!k){list=null;caches.delete(STORE);return req.mode==='navigate'?Response.redirect('/',302):new Response('',{status:401})}
+  if(!k){list=null;caches.delete(STORE);return req.mode==='navigate'?fetch(req).catch(()=>page(503,'It could not be opened. Check the connection and try again.')):new Response('',{status:401})}
   let l;try{l=await index(k)}catch(e){return page(503,'It could not be opened. Check the connection and try again.')}
   if(!l[path]&&l[path+'/index.html'])return Response.redirect(ROOT+path+'/',302);
   const f=l[path]||l[path+'index.html'];if(!f)return page(404,'That page was not found.');
