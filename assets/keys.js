@@ -30,6 +30,10 @@ function pad(){
 
 const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open('k',1);r.onupgradeneeded=()=>{r.result.createObjectStore('key');r.result.createObjectStore('data')};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
 const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+// "b" holds the key as bytes, because Safari can store a key object and then not read it back; "k" is the earlier form
+async function held(){const db=await idb();try{const get=n=>new Promise((ok,no)=>{const q=db.transaction('key').objectStore('key').get(n);q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)}),v=await get('b')||await get('k').catch(()=>null);if(!v)return null;if(v.until<Date.now()){await forget(db);return null}
+  return{base:v.base,key:v.raw?await crypto.subtle.importKey('raw',v.raw,'AES-GCM',false,['encrypt','decrypt']):v.key}}finally{db.close()}}
+const forget=db=>new Promise((ok,no)=>{const t=db.transaction('key','readwrite'),s=t.objectStore('key');s.delete('b');s.delete('k');t.oncomplete=ok;t.onerror=()=>no(t.error)});
 async function open(pw,keep){
   const r=await fetch('/k/k.json',{cache:'no-cache'});if(!r.ok)throw Error('load');
   const j=await r.json();
@@ -37,11 +41,13 @@ async function open(pw,keep){
   const wrap=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:bytes(j.salt),iterations:j.n},from,{name:'AES-GCM',length:256},false,['decrypt']);
   let raw;try{raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(j.iv)},wrap,bytes(j.key))}catch{throw Error('wrong')}
   raw=new Uint8Array(raw);const key=await crypto.subtle.importKey('raw',raw.slice(0,32),'AES-GCM',false,['encrypt','decrypt']),base=new TextDecoder().decode(raw.slice(32));
-  const db=await idb();await new Promise((ok,no)=>{const t=db.transaction('key','readwrite');t.objectStore('key').put({key,base,until:Date.now()+(keep?60*864e5:12*36e5)},'k');t.oncomplete=ok;t.onerror=()=>no(t.error)});db.close();
-  await ready();if(inside){sessionStorage.removeItem('k');again();return}await show({key,base});document.getElementById(shown)?.scrollIntoView({behavior:'smooth'});
+  const db=await idb(),until=Date.now()+(keep?60*864e5:12*36e5),put=(v,n)=>new Promise((ok,no)=>{const t=db.transaction('key','readwrite');t.objectStore('key').put(v,n);t.oncomplete=ok;t.onerror=t.onabort=()=>no(t.error)});
+  await put({raw:raw.slice(0,32),base,until},'b');await put({key,base,until},'k').catch(()=>{});db.close();
+  await ready();if(inside){const t=sessionStorage.k2||0;if(Date.now()-t<60000)throw Error('old');sessionStorage.k2=Date.now();sessionStorage.removeItem('k');again();return}await show({key,base});document.getElementById(shown)?.scrollIntoView({behavior:'smooth'});
 }
 async function ready(){
   const reg=await navigator.serviceWorker.register('/k/sw.js',{scope:'/k/',updateViaCache:'none'});
+  await reg.update().catch(()=>{}); // take a newer worker at once
   const w=reg.installing||reg.waiting||reg.active;
   if(w.state!=='activated')await new Promise(ok=>w.addEventListener('statechange',()=>w.state==='activated'&&ok()));
 }
@@ -52,12 +58,11 @@ async function show(v){
   const u=new Uint8Array(await r.arrayBuffer()),p=await crypto.subtle.decrypt({name:'AES-GCM',iv:u.subarray(0,12),additionalData:new TextEncoder().encode('home')},v.key,u.subarray(12));
   const t=document.createElement('template');t.innerHTML=new TextDecoder().decode(new Uint8Array(p).subarray(1));
   const sec=t.content.querySelector('section'),link=t.content.querySelector('nav a');shown=sec.id;if(document.getElementById(shown))return;
-  sec.querySelector('button').onclick=async()=>{const db=await idb(),x=db.transaction('key','readwrite');x.objectStore('key').delete('k');x.oncomplete=async()=>{db.close();await caches.delete('k1');sec.remove();link.remove();scrollTo({top:0})}};
+  sec.querySelector('button').onclick=async()=>{const db=await idb();await forget(db);db.close();await caches.delete('k1');sec.remove();link.remove();scrollTo({top:0})};
   const at=document.getElementById('sacraments');at?at.before(sec):document.body.append(sec);document.querySelector('nav')?.prepend(link);
 }
 const back=(async()=>{if(!navigator.serviceWorker||!(await navigator.serviceWorker.getRegistration('/k/'))&&!(await indexedDB.databases?.())?.some(d=>d.name==='k'))return;
-  const db=await idb(),v=await new Promise((ok,no)=>{const q=db.transaction('key').objectStore('key').get('k');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});db.close();
-  if(!v||v.until<Date.now())return;if(inside){await ready();return again()}await show(v);if(location.hash==='#'+shown)document.getElementById(shown).scrollIntoView();await ready()})().catch(()=>{});
+  const v=await held();if(!v)return;if(inside){await ready();return again()}await show(v);if(location.hash==='#'+shown)document.getElementById(shown).scrollIntoView();await ready()})().catch(()=>{});
 if(inside)back.then(x=>x||ask());
 let d;
 function ask(){
