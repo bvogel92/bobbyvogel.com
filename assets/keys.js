@@ -1,6 +1,8 @@
 (()=>{
 const SEQ='uuddlrlrba',ARROW={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r'};
 let got='';
+// a page of the folder /k/ that could not be opened (404.html) asks at once, then loads again
+const inside=location.pathname.startsWith('/k/'),again=()=>{const t=+sessionStorage.k||0;if(Date.now()-t<15000)return false;sessionStorage.k=Date.now();location.reload();return true};
 const step=c=>{got=(got+c).slice(-SEQ.length);if(got===SEQ){got='';ask()}};
 addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||e.target.closest?.('input,textarea,select,dialog'))return;const c=ARROW[e.key]||(e.key.length===1?e.key.toLowerCase():'');if(c)step(c)});
 // touch: swipes for the arrows, then two taps
@@ -20,7 +22,7 @@ async function open(pw,keep){
   let raw;try{raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(j.iv)},wrap,bytes(j.key))}catch{throw Error('wrong')}
   raw=new Uint8Array(raw);const key=await crypto.subtle.importKey('raw',raw.slice(0,32),'AES-GCM',false,['encrypt','decrypt']),base=new TextDecoder().decode(raw.slice(32));
   const db=await idb();await new Promise((ok,no)=>{const t=db.transaction('key','readwrite');t.objectStore('key').put({key,base,until:Date.now()+(keep?60*864e5:12*36e5)},'k');t.oncomplete=ok;t.onerror=()=>no(t.error)});db.close();
-  await ready();await show({key,base});document.getElementById(shown)?.scrollIntoView({behavior:'smooth'});
+  await ready();if(inside){sessionStorage.removeItem('k');again();return}await show({key,base});document.getElementById(shown)?.scrollIntoView({behavior:'smooth'});
 }
 async function ready(){
   const reg=await navigator.serviceWorker.register('/k/sw.js',{scope:'/k/',updateViaCache:'none'});
@@ -37,9 +39,10 @@ async function show(v){
   sec.querySelector('button').onclick=async()=>{const db=await idb(),x=db.transaction('key','readwrite');x.objectStore('key').delete('k');x.oncomplete=async()=>{db.close();await caches.delete('k1');sec.remove();link.remove();scrollTo({top:0})}};
   const at=document.getElementById('sacraments');at?at.before(sec):document.body.append(sec);document.querySelector('nav')?.prepend(link);
 }
-(async()=>{if(!navigator.serviceWorker||!(await navigator.serviceWorker.getRegistration('/k/'))&&!(await indexedDB.databases?.())?.some(d=>d.name==='k'))return;
+const back=(async()=>{if(!navigator.serviceWorker||!(await navigator.serviceWorker.getRegistration('/k/'))&&!(await indexedDB.databases?.())?.some(d=>d.name==='k'))return;
   const db=await idb(),v=await new Promise((ok,no)=>{const q=db.transaction('key').objectStore('key').get('k');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});db.close();
-  if(!v||v.until<Date.now())return;await show(v);if(location.hash==='#'+shown)document.getElementById(shown).scrollIntoView();await ready()})().catch(()=>{});
+  if(!v||v.until<Date.now())return;if(inside){await ready();return again()}await show(v);if(location.hash==='#'+shown)document.getElementById(shown).scrollIntoView();await ready()})().catch(()=>{});
+if(inside)back.then(x=>x||ask());
 let d;
 function ask(){
   if(!d){
