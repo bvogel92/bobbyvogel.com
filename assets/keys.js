@@ -20,11 +20,26 @@ async function open(pw,keep){
   let raw;try{raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(j.iv)},wrap,bytes(j.key))}catch{throw Error('wrong')}
   raw=new Uint8Array(raw);const key=await crypto.subtle.importKey('raw',raw.slice(0,32),'AES-GCM',false,['encrypt','decrypt']),base=new TextDecoder().decode(raw.slice(32));
   const db=await idb();await new Promise((ok,no)=>{const t=db.transaction('key','readwrite');t.objectStore('key').put({key,base,until:Date.now()+(keep?60*864e5:12*36e5)},'k');t.oncomplete=ok;t.onerror=()=>no(t.error)});db.close();
+  await ready();await show({key,base});document.getElementById(shown)?.scrollIntoView({behavior:'smooth'});
+}
+async function ready(){
   const reg=await navigator.serviceWorker.register('/k/sw.js',{scope:'/k/',updateViaCache:'none'});
   const w=reg.installing||reg.waiting||reg.active;
   if(w.state!=='activated')await new Promise(ok=>w.addEventListener('statechange',()=>w.state==='activated'&&ok()));
-  location.href='/k/';
 }
+// once open, the home page gets one more section, which is stored sealed like the rest
+let shown;
+async function show(v){
+  const r=await fetch(v.base+'home',{cache:'no-cache'});if(!r.ok)throw Error('load');
+  const u=new Uint8Array(await r.arrayBuffer()),p=await crypto.subtle.decrypt({name:'AES-GCM',iv:u.subarray(0,12),additionalData:new TextEncoder().encode('home')},v.key,u.subarray(12));
+  const t=document.createElement('template');t.innerHTML=new TextDecoder().decode(new Uint8Array(p).subarray(1));
+  const sec=t.content.querySelector('section'),link=t.content.querySelector('nav a');shown=sec.id;if(document.getElementById(shown))return;
+  sec.querySelector('button').onclick=async()=>{const db=await idb(),x=db.transaction('key','readwrite');x.objectStore('key').delete('k');x.oncomplete=async()=>{db.close();await caches.delete('k1');sec.remove();link.remove();scrollTo({top:0})}};
+  const at=document.getElementById('sacraments');at?at.before(sec):document.body.append(sec);document.querySelector('nav')?.prepend(link);
+}
+(async()=>{if(!navigator.serviceWorker||!(await navigator.serviceWorker.getRegistration('/k/'))&&!(await indexedDB.databases?.())?.some(d=>d.name==='k'))return;
+  const db=await idb(),v=await new Promise((ok,no)=>{const q=db.transaction('key').objectStore('key').get('k');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});db.close();
+  if(!v||v.until<Date.now())return;await show(v);if(location.hash==='#'+shown)document.getElementById(shown).scrollIntoView();await ready()})().catch(()=>{});
 let d;
 function ask(){
   if(!d){
@@ -35,7 +50,7 @@ function ask(){
     const f=d.firstChild,[pw,keep]=f.querySelectorAll('input'),msg=f.querySelector('p'),[no,go]=f.querySelectorAll('button');
     no.onclick=()=>d.close();d.onclose=()=>{pw.value='';msg.textContent=''};
     f.onsubmit=async e=>{e.preventDefault();go.disabled=true;go.textContent='Opening…';msg.textContent='';
-      try{if(!navigator.serviceWorker||!crypto.subtle)throw Error('old');await open(pw.value,keep.checked)}
+      try{if(!navigator.serviceWorker||!crypto.subtle)throw Error('old');await open(pw.value,keep.checked);d.close()}
       catch(x){msg.textContent={wrong:'That password is not right.',old:'This browser can’t open it here. A private window may be the reason.'}[x.message]||'It could not be opened. Check the connection and try again.';pw.select()}
       go.disabled=false;go.textContent='Open'};
   }
