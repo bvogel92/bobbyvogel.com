@@ -1,0 +1,44 @@
+(()=>{
+const SEQ='uuddlrlrba',ARROW={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r'};
+let got='';
+const step=c=>{got=(got+c).slice(-SEQ.length);if(got===SEQ){got='';ask()}};
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||e.target.closest?.('input,textarea,select,dialog'))return;const c=ARROW[e.key]||(e.key.length===1?e.key.toLowerCase():'');if(c)step(c)});
+// touch: swipes for the arrows, then two taps
+let t0=null;
+addEventListener('touchstart',e=>{t0=e.touches.length===1&&!e.target.closest('dialog')?e.touches[0]:null},{passive:true});
+addEventListener('touchend',e=>{if(!t0)return;const t=e.changedTouches[0],x=t.clientX-t0.clientX,y=t.clientY-t0.clientY;t0=null;
+  if(Math.max(Math.abs(x),Math.abs(y))<12){if(got.endsWith('uuddlrlrb')){e.preventDefault();step('a')}else if(got.endsWith('uuddlrlr')){e.preventDefault();step('b')}else got=''}
+  else if(Math.max(Math.abs(x),Math.abs(y))>30)step(Math.abs(x)>Math.abs(y)?x<0?'l':'r':y<0?'u':'d')},{passive:false});
+
+const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open('k',1);r.onupgradeneeded=()=>{r.result.createObjectStore('key');r.result.createObjectStore('data')};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function open(pw,keep){
+  const r=await fetch('/k/k.json',{cache:'no-cache'});if(!r.ok)throw Error('load');
+  const j=await r.json();
+  const from=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw.normalize('NFKC').trim()),'PBKDF2',false,['deriveKey']);
+  const wrap=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:bytes(j.salt),iterations:j.n},from,{name:'AES-GCM',length:256},false,['decrypt']);
+  let raw;try{raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(j.iv)},wrap,bytes(j.key))}catch{throw Error('wrong')}
+  raw=new Uint8Array(raw);const key=await crypto.subtle.importKey('raw',raw.slice(0,32),'AES-GCM',false,['encrypt','decrypt']),base=new TextDecoder().decode(raw.slice(32));
+  const db=await idb();await new Promise((ok,no)=>{const t=db.transaction('key','readwrite');t.objectStore('key').put({key,base,until:Date.now()+(keep?60*864e5:12*36e5)},'k');t.oncomplete=ok;t.onerror=()=>no(t.error)});db.close();
+  const reg=await navigator.serviceWorker.register('/k/sw.js',{scope:'/k/',updateViaCache:'none'});
+  const w=reg.installing||reg.waiting||reg.active;
+  if(w.state!=='activated')await new Promise(ok=>w.addEventListener('statechange',()=>w.state==='activated'&&ok()));
+  location.href='/k/';
+}
+let d;
+function ask(){
+  if(!d){
+    d=document.createElement('dialog');d.setAttribute('aria-labelledby','kt');
+    d.innerHTML=`<form><h2 id="kt">Password</h2><p role="alert"></p><input type="password" autocomplete="current-password" aria-label="Password" required><label><input type="checkbox"> Keep this device unlocked for 60 days</label><div><button type="button">Cancel</button><button>Open</button></div></form>`;
+    const s=document.createElement('style');s.textContent=`dialog{width:min(380px,88vw);box-sizing:border-box;border:1px solid #cfc6b2;border-radius:10px;padding:26px;background:#FBF8F1;color:#111;font:19px/1.45 'EB Garamond',Garamond,Georgia,serif}dialog::backdrop{background:#1118}dialog h2{margin:0 0 10px;font-weight:500;font-size:32px}dialog p{margin:0 0 8px;color:#A51C1C}dialog p:empty{display:none}dialog input[type=password]{box-sizing:border-box;width:100%;font:inherit;padding:10px 12px;border:1px solid #8a8272;border-radius:6px;background:#fff}dialog label{display:flex;gap:10px;align-items:center;margin:14px 0 20px;font-size:17px}dialog label input{width:18px;height:18px;accent-color:#A51C1C}dialog form>div{display:flex;gap:10px;justify-content:flex-end}dialog button{font:inherit;padding:8px 24px;border-radius:999px;border:1.5px solid #A51C1C;background:none;color:#A51C1C;cursor:pointer}dialog button:last-child{background:#A51C1C;color:#fff}dialog button:disabled{opacity:.6}`;
+    document.head.append(s);document.body.append(d);
+    const f=d.firstChild,[pw,keep]=f.querySelectorAll('input'),msg=f.querySelector('p'),[no,go]=f.querySelectorAll('button');
+    no.onclick=()=>d.close();d.onclose=()=>{pw.value='';msg.textContent=''};
+    f.onsubmit=async e=>{e.preventDefault();go.disabled=true;go.textContent='Opening…';msg.textContent='';
+      try{if(!navigator.serviceWorker||!crypto.subtle)throw Error('old');await open(pw.value,keep.checked)}
+      catch(x){msg.textContent={wrong:'That password is not right.',old:'This browser can’t open it here. A private window may be the reason.'}[x.message]||'It could not be opened. Check the connection and try again.';pw.select()}
+      go.disabled=false;go.textContent='Open'};
+  }
+  d.showModal();
+}
+})();
