@@ -4,7 +4,8 @@ let got='';
 // a page of the folder /k/ that could not be opened (404.html) asks at once, then loads again
 const inside=location.pathname.startsWith('/k/'),again=()=>{const t=+sessionStorage.k||0;if(Date.now()-t<15000)return false;sessionStorage.k=Date.now();location.reload();return true};
 const step=c=>{got=(got+c).slice(-SEQ.length);if(got===SEQ){got='';ask()}};
-addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||e.target.closest?.('input,textarea,select,dialog'))return;const c=ARROW[e.key]||(e.key.length===1?e.key.toLowerCase():'');if(c)step(c)});
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||e.target.closest?.('input,textarea,select,dialog'))return;const c=ARROW[e.key]||(e.key.length===1?e.key.toLowerCase():'');if(!c)return;if((got+c).endsWith(SEQ))e.preventDefault(); // or the last letter is typed into the password box
+  step(c)});
 // touch: swipes for the arrows, then two taps. Numbers are copied at once, because iPhones reuse the touch object.
 // The steps so far are kept for a moment, since a swipe down at the top of the page can reload it.
 let t0=null;
