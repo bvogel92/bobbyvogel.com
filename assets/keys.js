@@ -5,12 +5,27 @@ let got='';
 const inside=location.pathname.startsWith('/k/'),again=()=>{const t=+sessionStorage.k||0;if(Date.now()-t<15000)return false;sessionStorage.k=Date.now();location.reload();return true};
 const step=c=>{got=(got+c).slice(-SEQ.length);if(got===SEQ){got='';ask()}};
 addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||e.target.closest?.('input,textarea,select,dialog'))return;const c=ARROW[e.key]||(e.key.length===1?e.key.toLowerCase():'');if(c)step(c)});
-// touch: swipes for the arrows, then two taps
+// touch: swipes for the arrows, then two taps. Numbers are copied at once, because iPhones reuse the touch object.
+// The steps so far are kept for a moment, since a swipe down at the top of the page can reload it.
 let t0=null;
-addEventListener('touchstart',e=>{t0=e.touches.length===1&&!e.target.closest('dialog')?e.touches[0]:null},{passive:true});
-addEventListener('touchend',e=>{if(!t0)return;const t=e.changedTouches[0],x=t.clientX-t0.clientX,y=t.clientY-t0.clientY;t0=null;
-  if(Math.max(Math.abs(x),Math.abs(y))<12){if(got.endsWith('uuddlrlrb')){e.preventDefault();step('a')}else if(got.endsWith('uuddlrlr')){e.preventDefault();step('b')}else got=''}
-  else if(Math.max(Math.abs(x),Math.abs(y))>30)step(Math.abs(x)>Math.abs(y)?x<0?'l':'r':y<0?'u':'d')},{passive:false});
+try{const[v,t]=JSON.parse(sessionStorage.kt||'[]');if(Date.now()-t<15000)got=v}catch{}
+const touch=c=>{step(c);try{sessionStorage.kt=JSON.stringify([got,Date.now()])}catch{}};
+addEventListener('touchstart',e=>{const t=e.touches[0];t0=e.touches.length===1&&!e.target.closest?.('dialog')?{x:t.clientX,y:t.clientY,a:t.clientX,b:t.clientY}:null},{passive:true});
+addEventListener('touchmove',e=>{if(t0){t0.a=e.touches[0].clientX;t0.b=e.touches[0].clientY}},{passive:true});
+const end=e=>{if(!t0)return;const t=e.type==='touchend'?e.changedTouches[0]:null,x=(t?t.clientX:t0.a)-t0.x,y=(t?t.clientY:t0.b)-t0.y,far=Math.max(Math.abs(x),Math.abs(y));t0=null;
+  if(far>24)touch(Math.abs(x)>Math.abs(y)?x<0?'l':'r':y<0?'u':'d');
+  else if(t&&far<12){const c=got.endsWith('uuddlrlrb')?'a':got.endsWith('uuddlrlr')?'b':'';if(c){if(e.cancelable)e.preventDefault();touch(c)}}};
+addEventListener('touchend',end,{passive:false});addEventListener('touchcancel',end,{passive:true});
+// or five quick taps on the name at the foot of the page: buttons for the same keys
+let taps=[];
+document.querySelector('footer span')?.addEventListener('click',()=>{taps=taps.filter(t=>Date.now()-t<3000).concat(Date.now());if(taps.length>=5){taps=[];pad()}});
+function pad(){
+  const d=document.createElement('dialog');d.setAttribute('aria-label','Keys');
+  d.innerHTML='<div style="display:grid;grid-template-columns:repeat(3,64px);gap:8px;justify-content:center;touch-action:manipulation">'+[['u','↑',2,1,'Up'],['l','←',1,2,'Left'],['r','→',3,2,'Right'],['d','↓',2,3,'Down'],['b','B',1,4,'B'],['a','A',3,4,'A'],['','×',2,4,'Close']].map(([c,t,x,y,n])=>`<button type="button" data-c="${c}" aria-label="${n}" style="grid-area:${y}/${x};height:64px;font:600 26px Georgia,serif;border-radius:12px;border:1.5px solid #A51C1C;background:#FFFDF8;color:#A51C1C;touch-action:manipulation">${t}</button>`).join('')+'</div>';
+  d.style.cssText='border:1px solid #cfc6b2;border-radius:16px;padding:20px;background:#FBF8F1';
+  got='';d.onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.c;if(!c)return d.close();if((got+c).endsWith(SEQ))d.close();step(c)};
+  d.onclose=()=>d.remove();document.body.append(d);d.showModal();
+}
 
 const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open('k',1);r.onupgradeneeded=()=>{r.result.createObjectStore('key');r.result.createObjectStore('data')};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
 const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
