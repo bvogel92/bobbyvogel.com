@@ -3,9 +3,10 @@ const ROOT=new URL('./',self.location).pathname,STORE='k1';
 addEventListener('install',()=>skipWaiting());
 addEventListener('activate',e=>e.waitUntil(clients.claim()));
 const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open('k',1);r.onupgradeneeded=()=>{r.result.createObjectStore('key');r.result.createObjectStore('data')};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
-// the stored record holds the key, its expiry and where the sealed files are
-async function key(){const db=await idb();const v=await new Promise((ok,no)=>{const q=db.transaction('key').objectStore('key').get('k');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
-  if(v&&v.until<Date.now()){db.transaction('key','readwrite').objectStore('key').delete('k');db.close();return null}db.close();return v||null}
+// "b" holds the key as bytes, because Safari can store a key object and then not read it back; "k" is the earlier form
+async function held(){const db=await idb();try{const get=n=>new Promise((ok,no)=>{const q=db.transaction('key').objectStore('key').get(n);q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)}),v=await get('b')||await get('k').catch(()=>null);if(!v)return null;if(v.until<Date.now()){await forget(db);return null}
+  return{base:v.base,key:v.raw?await crypto.subtle.importKey('raw',v.raw,'AES-GCM',false,['encrypt','decrypt']):v.key}}finally{db.close()}}
+const forget=db=>new Promise((ok,no)=>{const t=db.transaction('key','readwrite'),s=t.objectStore('key');s.delete('b');s.delete('k');t.oncomplete=ok;t.onerror=()=>no(t.error)});
 async function open(k,name,buf){ // 12 bytes of IV, then the sealed data: one byte (1 = gzip) and the content
   const u=new Uint8Array(buf),p=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.subarray(0,12),additionalData:new TextEncoder().encode(name)},k.key,u.subarray(12)));
   const body=new Blob([p.subarray(1)]);return p[0]?new Response(body.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer():body.arrayBuffer()}
@@ -24,7 +25,7 @@ async function piece(k,n){const c=await caches.open(STORE),url=k.base+n;let r=aw
   return open(k,n,await r.arrayBuffer())}
 const page=(code,t)=>new Response(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${t}</title><body style="font:20px Georgia,serif;margin:15vh auto;max-width:30em;padding:0 20px;background:#FBF8F1"><p>${t}</p><p><a href="/" style="color:#A51C1C">Home</a></p>`,{status:code,headers:{'Content-Type':'text/html; charset=utf-8'}});
 async function answer(req,path){
-  const k=await key();
+  const k=await held();
   if(!k){list=null;caches.delete(STORE);return req.mode==='navigate'?fetch(req).catch(()=>page(503,'It could not be opened. Check the connection and try again.')):new Response('',{status:401})}
   let l;try{l=await index(k)}catch(e){return page(503,'It could not be opened. Check the connection and try again.')}
   if(!l[path]&&l[path+'/index.html'])return Response.redirect(ROOT+path+'/',302);
